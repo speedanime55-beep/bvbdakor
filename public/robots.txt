@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Allow: /library
+Allow: /privacy-policy
+Allow: /terms
+Allow: /anti-ragging
+Allow: /nirf
+
+Disallow: /admin/
+Disallow: /api/
+Disallow: /student/
+Disallow: /teacher/
+
+Sitemap: https://bvb-dakor.ac.in/sitemap.xml

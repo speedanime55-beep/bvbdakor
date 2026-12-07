@@ -1,0 +1,63 @@
+import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/session";
+import { prisma } from "@/lib/db";
+
+export async function GET(req: NextRequest) {
+  const { error } = await requireAdmin();
+  if (error) return error;
+
+  try {
+    const [
+      totalStudents,
+      totalTeachers,
+      totalCourses,
+      totalDepartments,
+      recentNotices,
+      recentEvents,
+      departments,
+      recentFeePayments,
+    ] = await Promise.all([
+      prisma.student.count(),
+      prisma.teacher.count(),
+      prisma.course.count(),
+      prisma.department.count(),
+      prisma.notice.findMany({
+        take: 4,
+        orderBy: { date: "desc" },
+      }),
+      prisma.event.findMany({
+        take: 3,
+        orderBy: { date: "asc" },
+      }),
+      prisma.department.findMany({
+        include: {
+          _count: {
+            select: { students: true, teachers: true, courses: true },
+          },
+        },
+      }),
+      prisma.fee.findMany({
+        where: { paymentStatus: "PAID" },
+        take: 5,
+        orderBy: { updatedAt: "desc" },
+        include: { student: true }
+      }),
+    ]);
+
+    return NextResponse.json({
+      stats: {
+        totalStudents,
+        totalTeachers,
+        totalCourses,
+        totalDepartments,
+      },
+      recentNotices,
+      recentEvents,
+      departments,
+      recentFeePayments,
+    });
+  } catch (err: any) {
+    console.error("Admin Dashboard API error:", err);
+    return NextResponse.json({ error: "Failed to load dashboard metrics" }, { status: 500 });
+  }
+}
