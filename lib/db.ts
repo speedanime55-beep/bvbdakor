@@ -37,20 +37,32 @@ function normalizeDatabaseUrl(raw?: string): string | undefined {
   return cleaned;
 }
 
+function isValidPostgresCandidate(u: string): boolean {
+  if (!u.startsWith("postgresql://") && !u.startsWith("postgres://")) return false;
+  try {
+    const parsed = new URL(u);
+    // Reject masked passwords like "***" or "..." accidentally copied before clicking Show secret
+    if (!parsed.password || parsed.password === "***" || parsed.password === "..." || parsed.password.includes("*")) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 const candidates = [
-  process.env.DATABASE_URL,
-  process.env.POSTGRES_PRISMA_URL,
-  process.env.POSTGRES_URL,
   process.env.BVBDAKORDB_POSTGRES_PRISMA_URL,
   process.env.BVBDAKORDB_DATABASE_URL,
   process.env.BVBDAKORDB_POSTGRES_URL,
+  process.env.POSTGRES_PRISMA_URL,
+  process.env.DATABASE_URL,
+  process.env.POSTGRES_URL,
 ]
   .map(normalizeDatabaseUrl)
   .filter((u): u is string => Boolean(u));
 
-const databaseUrl =
-  candidates.find((u) => u.startsWith("postgresql://") || u.startsWith("postgres://")) ||
-  candidates[0];
+const databaseUrl = candidates.find(isValidPostgresCandidate) || candidates[0];
 
 function createPrismaClient(): PrismaClient {
   if (
