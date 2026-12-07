@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { PrismaClient } from "@prisma/client";
 import { prisma } from "@/lib/db";
 
 function detectDbProtocol(raw?: string): string {
@@ -17,10 +18,12 @@ export async function GET() {
   const rawDbUrl =
     process.env.DATABASE_URL ||
     process.env.POSTGRES_PRISMA_URL ||
-    process.env.POSTGRES_URL;
+    process.env.POSTGRES_URL ||
+    process.env.BVBDAKORDB_DATABASE_URL;
 
   const envFlags = {
     hasDatabaseUrl: Boolean(process.env.DATABASE_URL),
+    hasBvbDakorDbUrl: Boolean(process.env.BVBDAKORDB_DATABASE_URL),
     hasPostgresPrismaUrl: Boolean(process.env.POSTGRES_PRISMA_URL),
     hasPostgresUrl: Boolean(process.env.POSTGRES_URL),
     dbProtocol: detectDbProtocol(rawDbUrl),
@@ -36,6 +39,25 @@ export async function GET() {
       envFlags,
     });
   } catch (err: any) {
+    // Test direct (non-pooler) endpoint if pooler fails
+    let directTest = "skipped";
+    if (rawDbUrl && rawDbUrl.includes("-pooler.")) {
+      try {
+        const directUrl = new URL(rawDbUrl.trim().replace(/^['"]|['"]$/g, ""));
+        directUrl.hostname = directUrl.hostname.replace("-pooler.", ".");
+        directUrl.searchParams.delete("channel_binding");
+        directUrl.searchParams.set("sslmode", "require");
+        const directClient = new PrismaClient({
+          datasources: { db: { url: directUrl.toString() } },
+        });
+        const directUsers = await directClient.user.count();
+        await directClient.$disconnect();
+        directTest = `connected (users=${directUsers})`;
+      } catch (directErr: any) {
+        directTest = `failed: ${String(directErr?.message || "").slice(0, 120)}`;
+      }
+    }
+
     return NextResponse.json(
       {
         status: "error",
@@ -45,6 +67,7 @@ export async function GET() {
         errorMessage: err?.message
           ? String(err.message).replace(/postgresql:\/\/[^\s]+/gi, "[REDACTED_URL]").slice(0, 200)
           : "DB query failed",
+        directTest,
         envFlags,
       },
       { status: 500 }
