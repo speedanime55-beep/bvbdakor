@@ -52,6 +52,9 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
+  other: {
+    "google-adsense-account": "ca-pub-3325009351681919",
+  },
 };
 
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
