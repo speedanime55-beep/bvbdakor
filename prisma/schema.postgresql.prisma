@@ -51,6 +51,7 @@ model Course {
   departmentId String
   department   Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
   duration     String
+  semesterFee  Float      @default(45000)
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 
@@ -107,6 +108,7 @@ model Student {
 
   submissions     AssignmentSubmission[]
   fees            Fee[]
+  feePayments     FeePayment[]
   bookIssues      BookIssue[]
   results         Result[]
 
@@ -220,6 +222,21 @@ model Fee {
   pendingFee    Float
   paymentStatus String   @default("PENDING")
   updatedAt     DateTime @updatedAt
+}
+
+model FeePayment {
+  id            String   @id @default(cuid())
+  receiptNumber String   @unique
+  studentId     String
+  student       Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  amount        Float
+  semester      Int
+  paymentMode   String   // UPI, NetBanking, DebitCard, CreditCard
+  transactionId String   @unique
+  bankRefNumber String?
+  status        String   @default("SUCCESS") // SUCCESS, PENDING, FAILED
+  paidAt        DateTime @default(now())
+  remarks       String?
 }
 
 model Timetable {
