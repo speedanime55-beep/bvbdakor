@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
 import { prisma } from "@/lib/db";
 
 function detectDbProtocol(raw?: string): string {
@@ -34,30 +33,11 @@ export async function GET() {
     const userCount = await prisma.user.count();
     return NextResponse.json({
       status: "ok",
-      db: "connected",
+      db: "connected (Neon serverless adapter)",
       userCount,
       envFlags,
     });
   } catch (err: any) {
-    // Test direct (non-pooler) endpoint if pooler fails
-    let directTest = "skipped";
-    if (rawDbUrl && rawDbUrl.includes("-pooler.")) {
-      try {
-        const directUrl = new URL(rawDbUrl.trim().replace(/^['"]|['"]$/g, ""));
-        directUrl.hostname = directUrl.hostname.replace("-pooler.", ".");
-        directUrl.searchParams.delete("channel_binding");
-        directUrl.searchParams.set("sslmode", "require");
-        const directClient = new PrismaClient({
-          datasources: { db: { url: directUrl.toString() } },
-        });
-        const directUsers = await directClient.user.count();
-        await directClient.$disconnect();
-        directTest = `connected (users=${directUsers})`;
-      } catch (directErr: any) {
-        directTest = `failed: ${String(directErr?.message || "").slice(0, 120)}`;
-      }
-    }
-
     return NextResponse.json(
       {
         status: "error",
@@ -65,9 +45,8 @@ export async function GET() {
         errorName: err?.name || "UnknownError",
         errorCode: err?.code || null,
         errorMessage: err?.message
-          ? String(err.message).replace(/postgresql:\/\/[^\s]+/gi, "[REDACTED_URL]").slice(0, 200)
+          ? String(err.message).replace(/postgresql:\/\/[^\s]+/gi, "[REDACTED_URL]").slice(0, 220)
           : "DB query failed",
-        directTest,
         envFlags,
       },
       { status: 500 }

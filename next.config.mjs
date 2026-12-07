@@ -2,7 +2,13 @@
 const nextConfig = {
   reactStrictMode: true,
   devIndicators: false,
-  serverExternalPackages: ["@prisma/client", "prisma"],
+  serverExternalPackages: [
+    "@prisma/client",
+    "prisma",
+    "@prisma/adapter-neon",
+    "@neondatabase/serverless",
+    "ws",
+  ],
   images: {
     remotePatterns: [
       {
