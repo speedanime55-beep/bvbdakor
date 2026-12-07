@@ -2,11 +2,13 @@ import bcrypt from "bcryptjs";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
-const JWT_SECRET_STRING = process.env.JWT_SECRET;
-if (!JWT_SECRET_STRING || JWT_SECRET_STRING.length < 32) {
-  throw new Error("JWT_SECRET must be configured with at least 32 characters.");
+function getJwtSecret(): Uint8Array {
+  const secretString = process.env.JWT_SECRET;
+  if (!secretString || secretString.length < 32) {
+    throw new Error("JWT_SECRET must be configured with at least 32 characters.");
+  }
+  return new TextEncoder().encode(secretString);
 }
-const JWT_SECRET = new TextEncoder().encode(JWT_SECRET_STRING);
 
 export const AUTH_COOKIE_NAME = "bvb_auth_token";
 
@@ -37,12 +39,12 @@ export async function createSessionToken(payload: SessionPayload, rememberMe: bo
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime(expirationTime)
-    .sign(JWT_SECRET);
+    .sign(getJwtSecret());
 }
 
 export async function verifySessionToken(token: string): Promise<SessionPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, JWT_SECRET);
+    const { payload } = await jwtVerify(token, getJwtSecret());
     return payload as unknown as SessionPayload;
   } catch (error) {
     return null;
