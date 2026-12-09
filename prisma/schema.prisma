@@ -56,9 +56,10 @@ model Course {
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 
-  subjects   Subject[]
-  students   Student[]
-  timetables Timetable[]
+  subjects             Subject[]
+  students             Student[]
+  timetables           Timetable[]
+  qrAttendanceSessions QRAttendanceSession[]
 }
 
 model Teacher {
@@ -83,8 +84,9 @@ model Teacher {
   assignments    Assignment[]
   studyMaterials StudyMaterial[]
   timetables     Timetable[]
-  bookIssues     BookIssue[]
-  results        Result[]
+  bookIssues           BookIssue[]
+  results              Result[]
+  qrAttendanceSessions QRAttendanceSession[]
 }
 
 model Student {
@@ -130,6 +132,7 @@ model Student {
   quizAttempts          QuizAttempt[]
   quizMistakes          QuizMistake[]
   quizStats             QuizPlayerStats?
+  qrAttendanceRecords   QRAttendanceRecord[]
 }
 
 model Subject {
@@ -147,8 +150,9 @@ model Subject {
   assignments    Assignment[]
   studyMaterials StudyMaterial[]
   timetables     Timetable[]
-  results        Result[]
-  notes          Note[]
+  results              Result[]
+  notes                Note[]
+  qrAttendanceSessions QRAttendanceSession[]
 }
 
 model Assignment {
@@ -725,4 +729,37 @@ model QuizPlayerStats {
   lastQuizDate     DateTime?
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
+}
+
+// ==========================================
+// QR CODE BASED ATTENDANCE SYSTEM
+// ==========================================
+
+model QRAttendanceSession {
+  id           String               @id @default(cuid())
+  qrToken      String               @unique
+  teacherId    String
+  teacher      Teacher              @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  courseId     String
+  course       Course               @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  subjectId    String?
+  subject      Subject?             @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  semester     Int                  @default(1)
+  lectureTitle String
+  isActive     Boolean              @default(true)
+  expiresAt    DateTime
+  createdAt    DateTime             @default(now())
+  records      QRAttendanceRecord[]
+}
+
+model QRAttendanceRecord {
+  id        String              @id @default(cuid())
+  sessionId String
+  session   QRAttendanceSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  studentId String
+  student   Student             @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  status    String              @default("PRESENT")
+  markedAt  DateTime            @default(now())
+
+  @@unique([sessionId, studentId])
 }

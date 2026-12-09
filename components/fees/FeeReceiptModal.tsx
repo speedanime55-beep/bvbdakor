@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { GraduationCap, Printer, X, CheckCircle2, ShieldCheck, Download, QrCode } from "lucide-react";
 import { numberToWordsIndian } from "@/lib/numberToWords";
 import { formatCurrency, formatDate } from "@/lib/utils";
+import { buildFeeReceiptHtml } from "@/lib/receiptHtml";
 
 interface FeeReceiptModalProps {
   isOpen: boolean;
@@ -21,11 +23,64 @@ export function FeeReceiptModal({
   fee,
 }: FeeReceiptModalProps) {
   const receiptRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
 
-  if (!isOpen || !payment) return null;
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (isOpen && payment) {
+      document.body.classList.add("has-print-modal");
+    } else {
+      document.body.classList.remove("has-print-modal");
+    }
+    return () => {
+      document.body.classList.remove("has-print-modal");
+    };
+  }, [isOpen, payment]);
+
+  if (!mounted || !isOpen || !payment) return null;
 
   const handlePrint = () => {
-    window.print();
+    try {
+      const html = buildFeeReceiptHtml({ payment, student });
+      const iframe = document.createElement("iframe");
+      iframe.style.position = "fixed";
+      iframe.style.right = "0";
+      iframe.style.bottom = "0";
+      iframe.style.width = "0";
+      iframe.style.height = "0";
+      iframe.style.border = "0";
+      iframe.setAttribute("aria-hidden", "true");
+      document.body.appendChild(iframe);
+
+      const doc = iframe.contentDocument || iframe.contentWindow?.document;
+      if (!doc || !iframe.contentWindow) {
+        iframe.remove();
+        window.print();
+        return;
+      }
+
+      doc.open();
+      doc.write(html);
+      doc.close();
+
+      const cleanup = () => {
+        setTimeout(() => {
+          if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+        }, 500);
+      };
+
+      iframe.contentWindow.onafterprint = cleanup;
+      setTimeout(() => {
+        iframe.contentWindow?.focus();
+        iframe.contentWindow?.print();
+        setTimeout(cleanup, 60000);
+      }, 150);
+    } catch {
+      window.print();
+    }
   };
 
   const amount = payment.amount || 0;
@@ -38,12 +93,12 @@ export function FeeReceiptModal({
   const library = Math.round(amount * 0.07);
   const campus = amount - (tuition + lab + exam + library);
 
-  return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 print:p-0 print:bg-white print:static print:inset-auto">
-      <div className="relative w-full max-w-3xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh] print:max-h-none print:shadow-none print:border-none print:w-full print:rounded-none">
+  return createPortal(
+    <div className="print-modal-root fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 print:p-0 print:bg-white print:static print:inset-auto print:block print:overflow-visible">
+      <div className="relative w-full max-w-3xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh] print:max-h-none print:overflow-visible print:shadow-none print:border-none print:w-full print:max-w-none print:rounded-none print:bg-white">
         
         {/* Modal Controls (Hidden in Print) */}
-        <div className="p-4 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between no-print">
+        <div className="p-4 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between no-print print:hidden">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
@@ -70,7 +125,7 @@ export function FeeReceiptModal({
         {/* PRINTABLE RECEIPT CONTENT */}
         <div
           ref={receiptRef}
-          className="p-6 sm:p-10 overflow-y-auto space-y-6 text-slate-900 bg-white print:p-6 print:overflow-visible print:bg-white print:text-black"
+          className="p-6 sm:p-10 overflow-y-auto space-y-6 text-slate-900 bg-white print:p-2 print:space-y-4 print:overflow-visible print:bg-white print:text-black"
         >
           {/* Institutional Header */}
           <div className="border-b-2 border-slate-900 pb-5 text-center relative">
@@ -268,6 +323,7 @@ export function FeeReceiptModal({
         </div>
 
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

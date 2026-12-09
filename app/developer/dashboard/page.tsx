@@ -41,6 +41,7 @@ import {
   Phone,
   MessageSquare,
   Trash2,
+  QrCode,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -65,7 +66,7 @@ export default function DevloperDashboard() {
     publicAdmissions: true,
     aiGeminiAssistant: true,
     razorpayTestMode: true,
-    rfidHardwareSync: true,
+    qrAttendanceSystem: true,
     studentRegistration: true,
   });
 
@@ -87,9 +88,6 @@ export default function DevloperDashboard() {
   const [testingWebhook, setTestingWebhook] = useState(false);
 
   const [tokenModalOpen, setTokenModalOpen] = useState(false);
-  const [rfidModalOpen, setRfidModalOpen] = useState(false);
-  const [simulatedUid, setSimulatedUid] = useState("E2 80 6F 1A");
-  const [rfidTestResult, setRfidTestResult] = useState<string | null>(null);
 
   const [dbPingResult, setDbPingResult] = useState<string | null>(null);
   const [testingDb, setTestingDb] = useState(false);
@@ -271,11 +269,6 @@ export default function DevloperDashboard() {
     toast.success(`Feature Flag '${key}' set to ${nextVal ? "ENABLED" : "DISABLED"}`);
   };
 
-  const handleSimulateRfid = () => {
-    setRfidTestResult(`RFID Tap Detected: UID [${simulatedUid}] • Matched Student: BARAIYA SAGAR (BVB20260001) • Status: PRESENT`);
-    toast.success(`RFID Signal Received for ${simulatedUid}`);
-  };
-
   if (loading) return null;
 
   return (
@@ -367,20 +360,17 @@ export default function DevloperDashboard() {
             <p className="text-[10px] text-blue-400 font-bold">Manage Fee Structures →</p>
           </Link>
 
-          <button
-            onClick={() => setRfidModalOpen(true)}
-            className="text-left p-4 rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-amber-500/40 transition-all space-y-1 group"
-          >
+          <div className="text-left p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-1">
             <div className="flex items-center justify-between text-slate-500 text-[11px]">
-              <span>IoT RFID Gateway</span>
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+              <span>Attendance Gateway</span>
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             </div>
-            <p className="text-sm sm:text-base font-bold text-white flex items-center gap-1.5 group-hover:text-amber-400 transition-colors">
-              <Wifi className="w-4 h-4 text-amber-400" />
-              <span>ESP8266 Simulator</span>
+            <p className="text-sm sm:text-base font-bold text-white flex items-center gap-1.5">
+              <QrCode className="w-4 h-4 text-emerald-400" />
+              <span>QR Attendance Active</span>
             </p>
-            <p className="text-[10px] text-amber-400 font-bold">Launch Card Scanner Test →</p>
-          </button>
+            <p className="text-[10px] text-emerald-400 font-bold">Hardware-Free • Legacy RFID Retired</p>
+          </div>
         </div>
 
         {/* SECTION 1: THE 16 ADMIN CHECKLIST MODULES (FROM FOUNDER'S GUIDE PDF) */}
@@ -1357,62 +1347,6 @@ export default function DevloperDashboard() {
                 className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold"
               >
                 Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* IoT RFID Simulator Modal */}
-      {rfidModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
-                <Radio className="w-5 h-5" />
-                <span>IoT NodeMCU RFID Test Bench</span>
-              </div>
-              <button onClick={() => setRfidModalOpen(false)} className="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="space-y-3 text-xs">
-              <p className="text-slate-400">
-                Simulate a live RFID card tap from NodeMCU ESP8266 + RC522 Reader:
-              </p>
-              <div>
-                <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">Simulated Card UID</label>
-                <input
-                  type="text"
-                  value={simulatedUid}
-                  onChange={(e) => setSimulatedUid(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-amber-400 font-mono font-bold focus:outline-none focus:border-amber-500"
-                />
-              </div>
-
-              {rfidTestResult && (
-                <div className="p-3 rounded-xl bg-emerald-950/40 border border-emerald-900/60 text-emerald-300 text-[11px] leading-relaxed">
-                  {rfidTestResult}
-                </div>
-              )}
-            </div>
-
-            <div className="flex items-center justify-end gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => setRfidModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:bg-slate-800"
-              >
-                Close
-              </button>
-              <button
-                type="button"
-                onClick={handleSimulateRfid}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs"
-              >
-                <Play className="w-3.5 h-3.5" />
-                <span>Simulate Tap</span>
               </button>
             </div>
           </div>

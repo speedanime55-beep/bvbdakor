@@ -39,6 +39,23 @@ export async function GET(req: NextRequest) {
       }
     });
 
+    const [totalQrSessions, attendedQrRecords] = await Promise.all([
+      prisma.qRAttendanceSession.count({
+        where: { courseId: student.courseId, semester: student.semester }
+      }),
+      prisma.qRAttendanceRecord.count({
+        where: {
+          studentId: student.id,
+          session: { courseId: student.courseId, semester: student.semester }
+        }
+      })
+    ]);
+
+    const attendancePercentage =
+      totalQrSessions > 0
+        ? Math.min(100, Math.round((attendedQrRecords / totalQrSessions) * 100))
+        : 0;
+
     const notices = await prisma.notice.findMany({
       orderBy: { createdAt: "desc" },
       take: 3
@@ -58,6 +75,9 @@ export async function GET(req: NextRequest) {
       stats: {
         subjects: subjectsCount,
         pendingAssignments,
+        attendancePercentage,
+        attendedQrRecords,
+        totalQrSessions,
       },
       notices
     });

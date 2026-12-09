@@ -30,6 +30,7 @@ import { BrainCircuit,
   ChevronRight,
   Menu, Sparkles, MapPin, Briefcase,
   X,
+  QrCode,
 } from "lucide-react";
 import { useToast } from "../ui/ToastProvider";
 
@@ -81,6 +82,7 @@ export function Sidebar({ role, user }: SidebarProps) {
 
   const teacherNav = [
     { label: "Dashboard", href: "/teacher/dashboard", icon: LayoutDashboard },
+    { label: "QR Attendance", href: "/teacher/qr-attendance", icon: QrCode },
     { label: "My Classes & Students", href: "/teacher/classes", icon: Users },
     { label: "Assignments", href: "/teacher/assignments", icon: FileText },
     { label: "Study Materials", href: "/teacher/materials", icon: FolderDown },
@@ -92,6 +94,7 @@ export function Sidebar({ role, user }: SidebarProps) {
   ];
     const studentNav = [
     { label: "Dashboard", href: "/student/dashboard", icon: LayoutDashboard },
+    { label: "QR Attendance", href: "/student/qr-attendance", icon: QrCode },
     { label: "My Profile", href: "/student/profile", icon: User },
     { label: "Campus Present", href: "/student/campus", icon: MapPin },
     { label: "Enrolled Subjects", href: "/student/subjects", icon: BookMarked },

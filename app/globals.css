@@ -62,18 +62,42 @@ body {
 
 /* Print styles for official marksheets and receipts */
 @media print {
-  body * {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* When printing a modal receipt rendered via portal, hide the entire background app */
+  body.has-print-modal > *:not(.print-modal-root) {
+    display: none !important;
+  }
+
+  /* Only hide siblings when an explicit .print-area exists outside modal mode */
+  body:not(.has-print-modal):has(.print-area) * {
     visibility: hidden;
   }
-  .print-area, .print-area * {
+  body:not(.has-print-modal) .print-area,
+  body:not(.has-print-modal) .print-area * {
     visibility: visible;
   }
-  .print-area {
+  body:not(.has-print-modal) .print-area {
     position: absolute;
     left: 0;
     top: 0;
     width: 100%;
   }
+
   .no-print {
     display: none !important;
   }

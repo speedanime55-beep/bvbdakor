@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { User, Activity, BookOpen, GraduationCap, MapPin, Sparkles, Trophy, Calendar, Bell, Shield, Brain, Briefcase, Library, Users, CreditCard } from "lucide-react";
+import { User, Activity, BookOpen, GraduationCap, MapPin, Sparkles, Trophy, Calendar, Bell, Shield, Brain, Briefcase, Library, Users, CreditCard, QrCode, ScanLine } from "lucide-react";
 import Link from "next/link";
 
 export default function StudentDashboard() {
@@ -30,7 +30,7 @@ export default function StudentDashboard() {
           <div className="w-24 h-24 bg-indigo-500/20 rounded-full flex items-center justify-center border-4 border-indigo-400/30">
             <User className="w-12 h-12 text-indigo-300" />
           </div>
-          <div>
+          <div className="flex-1">
             <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Welcome back, {data?.student?.name || "Student"}!</h1>
             <div className="flex items-center gap-4 text-indigo-200">
               <span className="flex items-center gap-1 bg-indigo-950/50 px-3 py-1 rounded-full text-sm border border-indigo-800">
@@ -49,12 +49,31 @@ export default function StudentDashboard() {
               </div>
             )}
           </div>
+          <Link
+            href="/student/qr-attendance"
+            className="shrink-0 flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/25 transition-all transform active:scale-95"
+          >
+            <div className="w-9 h-9 rounded-xl bg-slate-950/15 flex items-center justify-center">
+              <QrCode className="w-5 h-5" />
+            </div>
+            <div className="text-left">
+              <span className="block leading-tight">Scan QR</span>
+              <span className="block text-[10px] font-bold opacity-80">Mark Attendance</span>
+            </div>
+          </Link>
         </div>
       </div>
 
       {/* AI & Smart Campus Quick Actions */}
       <h2 className="text-xl font-bold flex items-center gap-2 mt-8"><Sparkles className="w-6 h-6 text-indigo-500" /> Smart Campus Tools</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <Link href="/student/qr-attendance" className="bg-white dark:bg-slate-900 border-2 border-emerald-500/40 dark:border-emerald-500/30 p-6 rounded-xl hover:border-emerald-500 transition group">
+          <div className="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <ScanLine className="w-6 h-6" />
+          </div>
+          <h3 className="font-bold text-lg mb-1">QR Attendance Scanner</h3>
+          <p className="text-sm text-slate-500 dark:text-slate-400">Scan teacher's class QR to mark attendance</p>
+        </Link>
         <Link href="/student/fees" className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-xl hover:border-emerald-500/50 transition group">
           <CreditCard className="w-8 h-8 text-emerald-500 mb-4 group-hover:scale-110 transition" />
           <h3 className="font-bold text-lg mb-1">Fees & Receipts</h3>

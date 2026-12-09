@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   FolderDown,
   Plus,
+  QrCode,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { StatCard } from "@/components/ui/Badge";
@@ -119,7 +120,12 @@ export default function TeacherDashboardPage() {
           </div>
 
           <div className="space-y-2 pt-2">
-
+            <Link href="/teacher/qr-attendance" className="block">
+              <Button size="sm" className="w-full justify-between bg-emerald-600 hover:bg-emerald-500 text-white border-0">
+                <span>Generate Attendance QR</span>
+                <QrCode className="w-4 h-4" />
+              </Button>
+            </Link>
             <Link href="/teacher/assignments" className="block">
               <Button variant="outline" size="sm" className="w-full justify-between border-slate-700 text-slate-200 hover:bg-slate-800">
                 <span>Post New Assignment</span>
