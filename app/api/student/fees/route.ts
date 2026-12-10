@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireStudent } from "@/lib/session";
+import { requireSuperAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
 
 // Standard semester fee breakdown for BVB Dakor courses
@@ -16,8 +16,8 @@ const COURSE_DEFAULT_FEES: Record<string, number> = {
 };
 
 export async function GET(req: NextRequest) {
-  const { session, error } = await requireStudent();
-  if (error || !session) return error;
+  const { session, error } = await requireSuperAdmin();
+  if (error || !session) return error!;
 
   try {
     const student = await prisma.student.findUnique({
@@ -97,8 +97,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const { session, error } = await requireStudent();
-  if (error || !session) return error;
+  const { session, error } = await requireSuperAdmin();
+  if (error || !session) return error!;
 
   try {
     const student = await prisma.student.findUnique({

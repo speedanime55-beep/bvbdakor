@@ -215,7 +215,8 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* 4. RECENT FEE VERIFICATIONS WIDGET */}
+      {/* 4. RECENT FEE VERIFICATIONS WIDGET (DEVLOPER ONLY) */}
+      {data?.isSuperAdmin && (
       <div className="grid grid-cols-1 lg:grid-cols-1 gap-6">
         <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
@@ -261,6 +262,7 @@ export default function AdminDashboardPage() {
           )}
         </div>
       </div>
+      )}
     </div>
   );
 }

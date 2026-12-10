@@ -84,7 +84,7 @@ export default function StudentLoginPage() {
       <div className="max-w-md mx-auto w-full flex items-center justify-between py-4">
         <Link
           href="/login"
-          className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Select Another Role</span>

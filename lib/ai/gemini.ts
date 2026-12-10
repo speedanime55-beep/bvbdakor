@@ -10,17 +10,35 @@ export function getGeminiClient(): GoogleGenAI {
   return client;
 }
 
+function parseJsonResponse(outputText: string): any {
+  const withoutThink = outputText.replace(/<think>[\s\S]*?<\/think>/gi, "");
+  const cleaned = withoutThink.replace(/```json/gi, "").replace(/```/g, "").trim();
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const firstBrace = cleaned.indexOf("{");
+    const lastBrace = cleaned.lastIndexOf("}");
+    if (firstBrace !== -1 && lastBrace > firstBrace) {
+      return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+    }
+    throw new Error("Invalid JSON returned by Gemini");
+  }
+}
+
 export async function generateTextWithGemini(
   prompt: string,
   options?: AIRequestOptions
 ): Promise<AIResponse> {
   const genAI = getGeminiClient();
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   
   try {
     const response = await genAI.models.generateContent({
       model: model,
       contents: prompt,
+      config: options?.systemInstruction
+        ? { systemInstruction: options.systemInstruction }
+        : undefined,
     });
     
     return {
@@ -40,17 +58,20 @@ export async function generateStructuredWithGemini(
   options?: AIRequestOptions
 ): Promise<any> {
   const genAI = getGeminiClient();
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
   try {
     const response = await genAI.models.generateContent({
       model: model,
       contents: prompt,
+      config: {
+        responseMimeType: "application/json",
+        ...(options?.systemInstruction ? { systemInstruction: options.systemInstruction } : {}),
+      },
     });
 
     const outputText = response.text || "{}";
-    const cleanedText = outputText.replace(/```json/gi, "").replace(/```/g, "").trim();
-    return JSON.parse(cleanedText);
+    return parseJsonResponse(outputText);
   } catch (error: any) {
     console.error("Gemini Structured Generation Error:", error);
     throw new Error(error.message || "Failed to generate structured text with Gemini");

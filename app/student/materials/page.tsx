@@ -103,7 +103,7 @@ export default function StudentMaterialsPage() {
                       href={material.file} 
                       target="_blank" 
                       rel="noreferrer"
-                      className="p-2 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-slate-900 dark:text-white rounded-lg transition-colors"
+                      className="p-2 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-600 dark:hover:bg-blue-600 hover:text-white dark:hover:text-white rounded-lg transition-colors"
                       title="Download/View"
                     >
                       <Download className="w-4 h-4" />

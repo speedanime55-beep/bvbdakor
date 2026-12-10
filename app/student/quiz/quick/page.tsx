@@ -36,7 +36,9 @@ export default function QuickQuizPage() {
       });
       const genData = await genRes.json();
       
-      if (!genData.success) throw new Error(genData.error || "Failed to generate");
+      if (!genRes.ok || !genData.success) {
+        throw new Error(genData.error || "Failed to generate quiz");
+      }
 
       // 2. Start Attempt
       const startRes = await fetch(`/api/student/quiz/${genData.quizId}/start`, {
@@ -44,7 +46,9 @@ export default function QuickQuizPage() {
       });
       const startData = await startRes.json();
 
-      if (!startData.success) throw new Error(startData.error || "Failed to start");
+      if (!startRes.ok || !startData.success) {
+        throw new Error(startData.error || "Failed to start quiz");
+      }
 
       // 3. Navigate to Play
       router.push(`/student/quiz/play/${startData.attemptId}`);
@@ -105,7 +109,7 @@ export default function QuickQuizPage() {
               {loading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  ÃƒÂ°Ã…Â¸Ã‚Â¤Ã¢â‚¬â€œ Generating your personalized quiz...
+                  Generating your personalized quiz...
                 </>
               ) : (
                 <>

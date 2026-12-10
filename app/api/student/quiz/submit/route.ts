@@ -5,7 +5,7 @@ import { prisma } from "@/lib/db";
 export async function POST(req: Request) {
   try {
     const { session, error } = await requireStudent();
-    if (error || !session) return NextResponse.json({ error }, { status: 401 });
+    if (error || !session) return error!;
 
     const body = await req.json();
     const { attemptId, answers } = body;

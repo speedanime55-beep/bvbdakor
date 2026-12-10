@@ -373,7 +373,7 @@ export default function AdminUsersManagementPage() {
           <div className="p-3 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-500/20 text-xs text-blue-700 dark:text-blue-300 flex items-start gap-2.5">
             <ShieldAlert className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
             <p className="leading-relaxed">
-              <strong>Security Notice:</strong> Administrators have unrestricted access to institutional data, faculty rosters, student records, fee ledgers, and system configurations.
+              <strong>Security Notice:</strong> Administrators have unrestricted access to institutional data, faculty rosters, student records, and system configurations.
             </p>
           </div>
 

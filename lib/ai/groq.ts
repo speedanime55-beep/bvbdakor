@@ -10,12 +10,27 @@ export function getGroqClient(): Groq {
   return client;
 }
 
+function parseJsonResponse(outputText: string): any {
+  const withoutThink = outputText.replace(/<think>[\s\S]*?<\/think>/gi, "");
+  const cleaned = withoutThink.replace(/```json/gi, "").replace(/```/g, "").trim();
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    const firstBrace = cleaned.indexOf("{");
+    const lastBrace = cleaned.lastIndexOf("}");
+    if (firstBrace !== -1 && lastBrace > firstBrace) {
+      return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+    }
+    throw new Error("Invalid JSON returned by Groq");
+  }
+}
+
 export async function generateTextWithGroq(
   prompt: string,
   options?: AIRequestOptions
 ): Promise<AIResponse> {
   const groq = getGroqClient();
-  const model = process.env.GROQ_MODEL || "llama-3.1-8b-instant";
+  const model = process.env.GROQ_MODEL || "qwen/qwen3.8-27b";
   
   const messages: any[] = [];
   if (options?.systemInstruction) {
@@ -31,8 +46,9 @@ export async function generateTextWithGroq(
       max_tokens: options?.maxTokens,
     });
     
+    const rawText = chatCompletion.choices[0]?.message?.content || "";
     return {
-      text: chatCompletion.choices[0]?.message?.content || "",
+      text: rawText.replace(/<think>[\s\S]*?<\/think>/gi, "").trim(),
       provider: "groq",
       model: model,
     };
@@ -48,7 +64,7 @@ export async function generateStructuredWithGroq(
   options?: AIRequestOptions
 ): Promise<any> {
   const groq = getGroqClient();
-  const model = process.env.GROQ_MODEL || "llama-3.1-8b-instant";
+  const model = process.env.GROQ_MODEL || "qwen/qwen3.8-27b";
   
   const messages: any[] = [];
   if (options?.systemInstruction) {
@@ -64,8 +80,7 @@ export async function generateStructuredWithGroq(
     });
     
     const outputText = chatCompletion.choices[0]?.message?.content || "{}";
-    const cleanedText = outputText.replace(/```json/gi, "").replace(/```/g, "").trim();
-    return JSON.parse(cleanedText);
+    return parseJsonResponse(outputText);
   } catch (error: any) {
     console.error("Groq Structured Generation Error:", error);
     throw new Error(error.message || "Failed to generate structured text with Groq");

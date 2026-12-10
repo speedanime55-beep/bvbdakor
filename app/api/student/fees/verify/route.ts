@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { requireStudent } from "@/lib/session";
+import { requireSuperAdmin } from "@/lib/session";
 
 export async function POST() {
-  const { session, error } = await requireStudent();
-  if (error || !session) return error;
+  const { session, error } = await requireSuperAdmin();
+  if (error || !session) return error!;
 
   return NextResponse.json(
     {

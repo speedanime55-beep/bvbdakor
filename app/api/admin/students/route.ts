@@ -5,8 +5,10 @@ import { studentSchema } from "@/lib/validations";
 import { hashPassword } from "@/lib/auth";
 
 export async function GET(req: NextRequest) {
-  const { error } = await requireAdmin();
-  if (error) return error;
+  const { session, error } = await requireAdmin();
+  if (error || !session) return error!;
+
+  const isSuperAdmin = session.role === "SUPER_ADMIN";
 
   try {
     const students = await prisma.student.findMany({
@@ -22,7 +24,7 @@ export async function GET(req: NextRequest) {
       orderBy: { createdAt: "desc" },
     });
 
-    return NextResponse.json({ students });
+    return NextResponse.json({ students, isSuperAdmin });
   } catch (err: any) {
     console.error("Students GET error:", err);
     return NextResponse.json({ error: "Failed to fetch students" }, { status: 500 });

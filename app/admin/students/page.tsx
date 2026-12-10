@@ -31,6 +31,7 @@ import { StudentItem, DepartmentItem, CourseItem } from "@/lib/types";
 export default function AdminStudentsPage() {
   const toast = useToast();
   const [students, setStudents] = useState<StudentItem[]>([]);
+  const [isSuperAdmin, setIsSuperAdmin] = useState(false);
   const [departments, setDepartments] = useState<DepartmentItem[]>([]);
   const [courses, setCourses] = useState<CourseItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -83,6 +84,7 @@ export default function AdminStudentsPage() {
       const crsData = await crsRes.json();
 
       if (stuData.students) setStudents(stuData.students);
+      setIsSuperAdmin(Boolean(stuData.isSuperAdmin));
       if (deptData.departments) setDepartments(deptData.departments);
       if (crsData.courses) setCourses(crsData.courses);
     } catch (err) {
@@ -431,20 +433,24 @@ export default function AdminStudentsPage() {
         </div>
       ),
     },
-    {
-      header: "Fee Status",
-      cell: (s) => {
-        const fee = s.fee;
-        const status = fee?.paymentStatus || "PENDING";
-        const variant =
-          status === "PAID" ? "success" : status === "PARTIALLY_PAID" ? "warning" : "danger";
-        return (
-          <Badge variant={variant} size="sm">
-            {status.replace("_", " ")}
-          </Badge>
-        );
-      },
-    },
+    ...(isSuperAdmin
+      ? [
+          {
+            header: "Fee Status",
+            cell: (s: StudentItem) => {
+              const fee = s.fee;
+              const status = fee?.paymentStatus || "PENDING";
+              const variant =
+                status === "PAID" ? "success" : status === "PARTIALLY_PAID" ? "warning" : "danger";
+              return (
+                <Badge variant={variant} size="sm">
+                  {status.replace("_", " ")}
+                </Badge>
+              );
+            },
+          } as Column<StudentItem>,
+        ]
+      : []),
     {
       header: "Actions",
       className: "text-right",
@@ -918,14 +924,16 @@ export default function AdminStudentsPage() {
                   Semester {activeStudent.semester} (Year {activeStudent.year})
                 </p>
               </div>
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 space-y-1">
-                <span className="text-slate-400 uppercase font-semibold text-[10px]">
-                  Fee Status
-                </span>
-                <p className="font-bold text-emerald-600 dark:text-emerald-400">
-                  {activeStudent.fee?.paymentStatus || "PENDING"}
-                </p>
-              </div>
+              {isSuperAdmin && (
+                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 space-y-1">
+                  <span className="text-slate-400 uppercase font-semibold text-[10px]">
+                    Fee Status
+                  </span>
+                  <p className="font-bold text-emerald-600 dark:text-emerald-400">
+                    {activeStudent.fee?.paymentStatus || "PENDING"}
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="space-y-2 text-xs text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-4">
@@ -958,7 +966,7 @@ export default function AdminStudentsPage() {
         onClose={() => setDeleteDialogOpen(false)}
         onConfirm={handleDeleteStudent}
         title="Delete Student Record"
-        message={`Are you sure you want to permanently delete ${activeStudent?.name} (${activeStudent?.studentId})? All associated fee ledgers, exam results, and attendance records will be removed.`}
+        message={`Are you sure you want to permanently delete ${activeStudent?.name} (${activeStudent?.studentId})? All associated academic records, exam results, and attendance records will be removed.`}
         confirmText="Yes, Delete Student"
         isLoading={isSubmitting}
       />

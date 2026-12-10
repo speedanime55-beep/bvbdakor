@@ -6,11 +6,11 @@ export async function GET(req: Request, props: { params: Promise<{ id: string }>
   const params = await props.params;
   try {
     const { session, error } = await requireStudent();
-    if (error || !session) return NextResponse.json({ error }, { status: 401 });
+    if (error || !session) return error!;
 
     const attempt = await prisma.quizAttempt.findUnique({
       where: { id: params.id },
-      include: { 
+      include: {
         quiz: {
           include: {
             questions: {
@@ -20,6 +20,8 @@ export async function GET(req: Request, props: { params: Promise<{ id: string }>
                 question: true,
                 options: true,
                 difficulty: true,
+                correctAnswer: true,
+                explanation: true,
               },
             },
           },
@@ -32,7 +34,18 @@ export async function GET(req: Request, props: { params: Promise<{ id: string }>
       return NextResponse.json({ error: "Attempt not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ success: true, attempt });
+    const isCompleted = attempt.status === "completed";
+    const sanitizedAttempt = isCompleted
+      ? attempt
+      : {
+          ...attempt,
+          quiz: {
+            ...attempt.quiz,
+            questions: attempt.quiz.questions.map(({ correctAnswer, explanation, ...rest }) => rest),
+          },
+        };
+
+    return NextResponse.json({ success: true, attempt: sanitizedAttempt });
   } catch (error: any) {
     console.error("Fetch attempt error:", error);
     return NextResponse.json({ error: "Failed to fetch attempt" }, { status: 500 });

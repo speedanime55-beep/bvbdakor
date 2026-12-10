@@ -3,8 +3,10 @@ import { requireAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
 
 export async function GET(req: NextRequest) {
-  const { error } = await requireAdmin();
-  if (error) return error;
+  const { session, error } = await requireAdmin();
+  if (error || !session) return error!;
+
+  const isSuperAdmin = session.role === "SUPER_ADMIN";
 
   try {
     const [
@@ -36,15 +38,18 @@ export async function GET(req: NextRequest) {
           },
         },
       }),
-      prisma.fee.findMany({
-        where: { paymentStatus: "PAID" },
-        take: 5,
-        orderBy: { updatedAt: "desc" },
-        include: { student: true }
-      }),
+      isSuperAdmin
+        ? prisma.fee.findMany({
+            where: { paymentStatus: "PAID" },
+            take: 5,
+            orderBy: { updatedAt: "desc" },
+            include: { student: true }
+          })
+        : Promise.resolve([]),
     ]);
 
     return NextResponse.json({
+      isSuperAdmin,
       stats: {
         totalStudents,
         totalTeachers,

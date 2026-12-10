@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { prisma } from "@/lib/db";
+import { requireSuperAdmin } from "@/lib/session";
 
 // GET handler to check webhook endpoint health and display configuration info
 export async function GET(req: NextRequest) {
+  const { error } = await requireSuperAdmin();
+  if (error) return error;
+
   const host = req.headers.get("host") || "localhost:3000";
   const protocol = req.headers.get("x-forwarded-proto") || "http";
   const webhookUrl = `${protocol}://${host}/api/webhooks/razorpay`;

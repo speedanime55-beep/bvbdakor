@@ -13,11 +13,6 @@ export async function GET(req: NextRequest) {
       where: { id: studentId },
       include: {
         course: true,
-        fees: {
-          orderBy: { updatedAt: "desc" },
-          take: 1,
-          select: { paymentStatus: true },
-        },
         badges: {
           include: { badge: true }
         }
@@ -71,7 +66,6 @@ export async function GET(req: NextRequest) {
         xpLevel: student.xpLevel,
         badges: student.badges,
       },
-      feeStatus: student.fees[0]?.paymentStatus || "PENDING",
       stats: {
         subjects: subjectsCount,
         pendingAssignments,

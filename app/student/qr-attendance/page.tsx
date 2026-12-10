@@ -9,7 +9,6 @@ import {
   Camera,
   CameraOff,
   CheckCircle2,
-  Upload,
   Clock,
   AlertCircle,
   Send,
@@ -32,7 +31,6 @@ function StudentQRAttendanceContent() {
   } | null>(null);
 
   const scannerRef = useRef<any>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const processedUrlTokenRef = useRef<string | null>(null);
 
   const fetchAttendanceHistory = useCallback(async () => {
@@ -158,32 +156,9 @@ function StudentQRAttendanceContent() {
       setScanning(false);
       const msg =
         err?.message ||
-        "Camera access denied or unavailable. You can upload a QR image or enter the QR token below.";
+        "Camera access denied or unavailable. Enter the QR token manually below.";
       setScanResultBanner({ type: "error", message: msg });
-      toast.error("Camera unavailable", "Use Upload QR Photo or paste QR Token below.");
-    }
-  };
-
-  const handleScanImageFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setScanResultBanner(null);
-
-    try {
-      await stopCamera();
-      const { Html5Qrcode } = await import("html5-qrcode");
-      const tempQr = new Html5Qrcode("qr-file-temp-region");
-      const decoded = await tempQr.scanFile(file, true);
-      tempQr.clear();
-      await submitScannedToken(decoded);
-    } catch {
-      setScanResultBanner({
-        type: "error",
-        message: "Could not read a valid QR code from that image.",
-      });
-      toast.error("No valid QR code found in image");
-    } finally {
-      e.target.value = "";
+      toast.error("Camera unavailable", "Enter teacher's QR Token manually below.");
     }
   };
 
@@ -249,7 +224,7 @@ function StudentQRAttendanceContent() {
                   Live Attendance QR Scanner
                 </h2>
                 <p className="text-[11px] text-slate-500">
-                  Point camera at teacher's screen QR or upload QR image
+                  Point camera at teacher's screen QR code to mark attendance
                 </p>
               </div>
             </div>
@@ -258,7 +233,6 @@ function StudentQRAttendanceContent() {
           {/* Camera Viewport */}
           <div className="rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 min-h-[260px] flex flex-col items-center justify-center relative">
             <div id="qr-reader-region" className="w-full" />
-            <div id="qr-file-temp-region" className="hidden" />
             {!scanning && (
               <div className="p-8 text-center space-y-3">
                 <div className="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center mx-auto text-blue-400">
@@ -274,13 +248,13 @@ function StudentQRAttendanceContent() {
             )}
           </div>
 
-          {/* Scanner Action Buttons */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {/* Scanner Action Button */}
+          <div>
             {!scanning ? (
               <button
                 onClick={startCamera}
                 disabled={submitting}
-                className="px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center justify-center gap-2 shadow-md shadow-blue-600/20 transition"
+                className="w-full px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center justify-center gap-2 shadow-md shadow-blue-600/20 transition"
               >
                 <Camera className="w-4 h-4" />
                 <span>Start Camera Scan</span>
@@ -288,29 +262,12 @@ function StudentQRAttendanceContent() {
             ) : (
               <button
                 onClick={stopCamera}
-                className="px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition"
+                className="w-full px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition"
               >
                 <CameraOff className="w-4 h-4" />
                 <span>Stop Camera</span>
               </button>
             )}
-
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              disabled={submitting}
-              className="px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold inline-flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700 transition"
-            >
-              <Upload className="w-4 h-4" />
-              <span>Scan QR Image File</span>
-            </button>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              onChange={handleScanImageFile}
-              className="hidden"
-            />
           </div>
 
           {/* Fallback Manual QR Code Entry */}

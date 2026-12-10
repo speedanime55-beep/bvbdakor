@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { User, Activity, BookOpen, GraduationCap, MapPin, Sparkles, Trophy, Calendar, Bell, Shield, Brain, Briefcase, Library, Users, CreditCard, QrCode, ScanLine } from "lucide-react";
+import { User, Activity, BookOpen, GraduationCap, Sparkles, Trophy, Calendar, Bell, Shield, Brain, Briefcase, Library, Users, QrCode, ScanLine } from "lucide-react";
 import Link from "next/link";
 
 export default function StudentDashboard() {
@@ -74,11 +74,6 @@ export default function StudentDashboard() {
           <h3 className="font-bold text-lg mb-1">QR Attendance Scanner</h3>
           <p className="text-sm text-slate-500 dark:text-slate-400">Scan teacher's class QR to mark attendance</p>
         </Link>
-        <Link href="/student/fees" className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-xl hover:border-emerald-500/50 transition group">
-          <CreditCard className="w-8 h-8 text-emerald-500 mb-4 group-hover:scale-110 transition" />
-          <h3 className="font-bold text-lg mb-1">Fees & Receipts</h3>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Pay fee online & download receipt</p>
-        </Link>
         <Link href="/student/study-buddy" className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-xl hover:border-indigo-500/50 transition group">
           <Brain className="w-8 h-8 text-indigo-400 mb-4 group-hover:scale-110 transition" />
           <h3 className="font-bold text-lg mb-1">AI Study Buddy</h3>
@@ -88,11 +83,6 @@ export default function StudentDashboard() {
           <Briefcase className="w-8 h-8 text-blue-400 mb-4 group-hover:scale-110 transition" />
           <h3 className="font-bold text-lg mb-1">Resume Builder</h3>
           <p className="text-sm text-slate-500 dark:text-slate-400">AI-generated professional CV</p>
-        </Link>
-        <Link href="/student/campus" className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-xl hover:border-emerald-500/50 transition group">
-          <MapPin className="w-8 h-8 text-emerald-400 mb-4 group-hover:scale-110 transition" />
-          <h3 className="font-bold text-lg mb-1">Campus Present</h3>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Check-in and Digital ID verification</p>
         </Link>
         <Link href="/student/notes" className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-xl hover:border-amber-500/50 transition group">
           <Library className="w-8 h-8 text-amber-400 mb-4 group-hover:scale-110 transition" />

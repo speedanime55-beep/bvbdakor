@@ -5,7 +5,7 @@ import { prisma } from "@/lib/db";
 export async function GET() {
   try {
     const { session, error } = await requireStudent();
-    if (error || !session) return NextResponse.json({ error }, { status: 401 });
+    if (error || !session) return error!;
 
     const mistakes = await prisma.quizMistake.findMany({
       where: { studentId: session.profileId as string || '', resolved: false },

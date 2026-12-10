@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
-import { requireStudent } from "@/lib/session";
+import { requireSuperAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
 
 export async function POST(req: NextRequest) {
-  const { session, error } = await requireStudent();
-  if (error || !session) return error;
+  const { session, error } = await requireSuperAdmin();
+  if (error || !session) return error!;
 
   try {
     const student = await prisma.student.findUnique({

@@ -28,7 +28,7 @@ import { BrainCircuit,
   User,
   ChevronLeft,
   ChevronRight,
-  Menu, Sparkles, MapPin, Briefcase,
+  Menu, Sparkles, Briefcase,
   X,
   QrCode,
 } from "lucide-react";
@@ -63,7 +63,7 @@ export function Sidebar({ role, user }: SidebarProps) {
     }
   };
 
-    const adminNav = [
+  const adminNav = [
     { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
     { label: "Admins", href: "/admin/admins", icon: Users },
     { label: "Teachers", href: "/admin/teachers", icon: Briefcase },
@@ -73,8 +73,9 @@ export function Sidebar({ role, user }: SidebarProps) {
     { label: "Subjects", href: "/admin/subjects", icon: FileText },
     { label: "Timetable", href: "/admin/timetable", icon: Clock },
     { label: "AI Control Center", href: "/admin/ai-control", icon: Sparkles },
-    { label: "Campus Checkins", href: "/admin/checkins", icon: MapPin },
-    { label: "Fee Management", href: "/admin/fees", icon: CreditCard },
+    ...(user?.role === "SUPER_ADMIN"
+      ? [{ label: "Fee Management", href: "/admin/fees", icon: CreditCard }]
+      : []),
     { label: "Notices", href: "/admin/notices", icon: Bell },
     { label: "Events", href: "/admin/events", icon: Calendar },
     { label: "Settings", href: "/admin/settings", icon: Settings },
@@ -96,7 +97,6 @@ export function Sidebar({ role, user }: SidebarProps) {
     { label: "Dashboard", href: "/student/dashboard", icon: LayoutDashboard },
     { label: "QR Attendance", href: "/student/qr-attendance", icon: QrCode },
     { label: "My Profile", href: "/student/profile", icon: User },
-    { label: "Campus Present", href: "/student/campus", icon: MapPin },
     { label: "Enrolled Subjects", href: "/student/subjects", icon: BookMarked },
     { label: "Class Timetable", href: "/student/timetable", icon: Clock },
     { label: "Assignments", href: "/student/assignments", icon: FileText },
@@ -107,7 +107,6 @@ export function Sidebar({ role, user }: SidebarProps) {
     { label: "Quiz Arena", href: "/student/quiz", icon: BrainCircuit },
     { label: "Study Materials", href: "/student/materials", icon: FolderDown },
     { label: "My Results", href: "/student/results", icon: Award },
-    { label: "Fees & Payments", href: "/student/fees", icon: CreditCard },
     { label: "Notices", href: "/student/notices", icon: Bell },
     { label: "Events", href: "/student/events", icon: Calendar },
     { label: "Settings", href: "/student/settings", icon: Settings },

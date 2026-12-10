@@ -6,7 +6,11 @@ export async function POST(req: Request, props: { params: Promise<{ id: string }
   const params = await props.params;
   try {
     const { session, error } = await requireStudent();
-    if (error || !session) return NextResponse.json({ error }, { status: 401 });
+    if (error || !session) return error!;
+
+    if (!session.profileId) {
+      return NextResponse.json({ error: "Student profile not found" }, { status: 400 });
+    }
 
     const quizId = params.id;
     const quiz = await prisma.quiz.findUnique({

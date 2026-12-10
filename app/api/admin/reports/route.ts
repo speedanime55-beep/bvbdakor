@@ -6,6 +6,7 @@ export async function GET(req: NextRequest) {
   const { session, error } = await requireAdmin();
   if (error || !session) return error;
 
+  const isSuperAdmin = session.role === "SUPER_ADMIN";
   const url = new URL(req.url);
   const type = url.searchParams.get("type") || "all";
   const format = url.searchParams.get("format") || "json";
@@ -13,15 +14,24 @@ export async function GET(req: NextRequest) {
   try {
     if (type === "students") {
       const students = await prisma.student.findMany({
-        include: { course: true, department: true, fees: true },
+        include: {
+          course: true,
+          department: true,
+          ...(isSuperAdmin ? { fees: true } : {}),
+        },
         orderBy: { name: "asc" },
       });
 
       if (format === "csv") {
-        const header = "Enrollment Number,Name,Email,Course,Semester,Total Fee,Paid Fee,Pending Due,Payment Status\n";
+        const header = isSuperAdmin
+          ? "Enrollment Number,Name,Email,Course,Semester,Total Fee,Paid Fee,Pending Due,Payment Status\n"
+          : "Enrollment Number,Name,Email,Course,Semester\n";
         const rows = students
-          .map((s) => {
-            const fee = s.fees[0] || { totalFee: 45000, paidFee: 0, pendingFee: 45000, paymentStatus: "PENDING" };
+          .map((s: any) => {
+            if (!isSuperAdmin) {
+              return `"${s.enrollmentNumber}","${s.name}","${s.email}","${s.course?.courseName || ""}","${s.semester}"`;
+            }
+            const fee = s.fees?.[0] || { totalFee: 45000, paidFee: 0, pendingFee: 45000, paymentStatus: "PENDING" };
             return `"${s.enrollmentNumber}","${s.name}","${s.email}","${s.course?.courseName || ""}","${s.semester}","${fee.totalFee}","${fee.paidFee}","${fee.pendingFee}","${fee.paymentStatus}"`;
           })
           .join("\n");
@@ -38,6 +48,9 @@ export async function GET(req: NextRequest) {
     }
 
     if (type === "fees") {
+      if (!isSuperAdmin) {
+        return NextResponse.json({ error: "Forbidden: Fee reports are restricted to Devloper access." }, { status: 403 });
+      }
       const payments = await prisma.feePayment.findMany({
         include: { student: { include: { course: true } } },
         orderBy: { paidAt: "desc" },
@@ -68,9 +81,11 @@ export async function GET(req: NextRequest) {
       prisma.student.count(),
       prisma.teacher.count(),
       prisma.course.count(),
-      prisma.fee.aggregate({
-        _sum: { totalFee: true, paidFee: true, pendingFee: true },
-      }),
+      isSuperAdmin
+        ? prisma.fee.aggregate({
+            _sum: { totalFee: true, paidFee: true, pendingFee: true },
+          })
+        : Promise.resolve(null),
     ]);
 
     return NextResponse.json({
@@ -79,9 +94,13 @@ export async function GET(req: NextRequest) {
         totalStudents,
         totalTeachers,
         totalCourses,
-        totalInvoiced: feeStats._sum.totalFee || 0,
-        totalCollected: feeStats._sum.paidFee || 0,
-        totalPending: feeStats._sum.pendingFee || 0,
+        ...(isSuperAdmin && feeStats
+          ? {
+              totalInvoiced: feeStats._sum.totalFee || 0,
+              totalCollected: feeStats._sum.paidFee || 0,
+              totalPending: feeStats._sum.pendingFee || 0,
+            }
+          : {}),
       },
     });
   } catch (err: any) {
