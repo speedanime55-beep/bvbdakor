@@ -10,14 +10,19 @@ export async function GET(req: NextRequest) {
   try {
     const teacher = await prisma.teacher.findFirst({
       where: { userId: session.userId },
-      include: { subjects: true },
+      include: {
+        subjects: {
+          include: { course: true },
+          orderBy: [{ semester: "asc" }, { subjectName: "asc" }],
+        },
+      },
     });
 
     if (!teacher) return NextResponse.json({ error: "Teacher not found" }, { status: 404 });
 
     const materials = await prisma.studyMaterial.findMany({
       where: { teacherId: teacher.id },
-      include: { subject: true },
+      include: { subject: { include: { course: true } } },
       orderBy: { createdAt: "desc" },
     });
 

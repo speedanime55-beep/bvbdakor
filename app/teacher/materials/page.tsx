@@ -140,7 +140,9 @@ export default function TeacherMaterialsPage() {
             >
               <option value="">Select a Subject</option>
               {subjects.map((s: any) => (
-                <option key={s.id} value={s.id}>{s.subjectName}</option>
+                <option key={s.id} value={s.id}>
+                  {s.subjectName} — {s.course?.courseName || s.subjectId} (Sem {s.semester})
+                </option>
               ))}
             </select>
           </div>

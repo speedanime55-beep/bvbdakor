@@ -350,7 +350,7 @@ export default function TeacherAssignmentsPage() {
             >
               {subjects.map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.subjectName} ({s.subjectId})
+                  {s.subjectName} — {s.course?.courseName || s.subjectId} (Sem {s.semester})
                 </option>
               ))}
             </Select>

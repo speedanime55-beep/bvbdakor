@@ -125,29 +125,44 @@ export default function TeacherResultsPage() {
     <div className="space-y-6">
       <Header title="Manage Results" subtitle="Record student performance and grades" />
 
-      <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-end gap-4">
-        <div className="flex-1">
-          <label className="block text-xs font-semibold text-slate-500 mb-1">Select Subject</label>
-          <select
-            value={selectedSubject}
-            onChange={(e) => setSelectedSubject(e.target.value)}
-            className="w-full text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 outline-none focus:border-blue-500"
-          >
-            {subjects.map((sub) => (
-              <option key={sub.id} value={sub.id}>{sub.subjectName}</option>
-            ))}
-          </select>
+      <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-end gap-4">
+          <div className="flex-1">
+            <label className="block text-xs font-semibold text-slate-500 mb-1">Select Subject &amp; Class</label>
+            <select
+              value={selectedSubject}
+              onChange={(e) => setSelectedSubject(e.target.value)}
+              className="w-full text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 outline-none focus:border-blue-500"
+            >
+              {subjects.map((sub) => (
+                <option key={sub.id} value={sub.id}>
+                  {sub.subjectName} — {sub.course?.courseName || "Class"} (Sem {sub.semester})
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex-1">
+            <label className="block text-xs font-semibold text-slate-500 mb-1">Exam Type / Name</label>
+            <input
+              type="text"
+              value={examName}
+              onChange={(e) => setExamName(e.target.value)}
+              className="w-full text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 outline-none focus:border-blue-500"
+              placeholder="e.g. Mid-Term 2026"
+            />
+          </div>
         </div>
-        <div className="flex-1">
-          <label className="block text-xs font-semibold text-slate-500 mb-1">Exam Type / Name</label>
-          <input
-            type="text"
-            value={examName}
-            onChange={(e) => setExamName(e.target.value)}
-            className="w-full text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 outline-none focus:border-blue-500"
-            placeholder="e.g. Mid-Term 2026"
-          />
-        </div>
+        {subjects.find((s) => s.id === selectedSubject) && (
+          <div className="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2 pt-1">
+            <span className="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 font-semibold">
+              Class: {subjects.find((s) => s.id === selectedSubject)?.course?.courseName || "N/A"} • Semester{" "}
+              {subjects.find((s) => s.id === selectedSubject)?.semester}
+            </span>
+            <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono">
+              Code: {subjects.find((s) => s.id === selectedSubject)?.subjectId}
+            </span>
+          </div>
+        )}
       </div>
           <div className="flex flex-col sm:flex-row gap-2 mt-4 sm:mt-0">
             <Button
@@ -195,11 +210,22 @@ export default function TeacherResultsPage() {
                 }
                 toast.success("Results Generated", "Result marksheet has been generated successfully.");
                 setTimeout(() => {
+                  const activeSub = subjects.find(sub => sub.id === selectedSubject);
                   const csvData = [
-                    ["Student Name", "Student ID", "Subject", "Exam", "Marks", "Grade"],
+                    ["Student Name", "Student ID", "Class", "Semester", "Subject", "Exam", "Marks", "Grade"],
                     ...students.map(s => {
                       const r = results.find(res => res.studentId === s.id && res.examName === examName);
-                      return [s.name, s.studentId, subjects.find(sub => sub.id === selectedSubject)?.subjectName || "", examName, r?.marks || "Not Entered", r?.grade || "-"];
+                      const marksStr = r && r.marksObtained !== undefined ? `${r.marksObtained}/${r.totalMarks}` : "Not Entered";
+                      return [
+                        s.name,
+                        s.studentId,
+                        activeSub?.course?.courseName || "",
+                        `Sem ${activeSub?.semester || ""}`,
+                        activeSub?.subjectName || "",
+                        examName,
+                        marksStr,
+                        r?.grade || "-",
+                      ];
                     })
                   ].map(e => e.join(",")).join("\n");
                   
