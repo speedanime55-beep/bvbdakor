@@ -13,15 +13,16 @@ import { Header } from "@/components/layout/Header";
 import { DataTable, Column } from "@/components/ui/DataTable";
 import { Button } from "@/components/ui/Button";
 import { Modal, ConfirmDialog } from "@/components/ui/Modal";
-import { Input, Textarea } from "@/components/ui/Input";
+import { Input, Select, Textarea } from "@/components/ui/Input";
 import { Badge } from "@/components/ui/Badge";
 import { useToast } from "@/components/ui/ToastProvider";
-import { NoticeItem } from "@/lib/types";
+import { DepartmentItem, NoticeItem } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 
 export default function AdminNoticesPage() {
   const toast = useToast();
   const [notices, setNotices] = useState<NoticeItem[]>([]);
+  const [departments, setDepartments] = useState<DepartmentItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   const [addModalOpen, setAddModalOpen] = useState(false);
@@ -35,15 +36,21 @@ export default function AdminNoticesPage() {
     title: "",
     description: "",
     createdBy: "Principal's Office",
+    departmentId: "",
     date: "",
   });
 
   const fetchNotices = async () => {
     setIsLoading(true);
     try {
-      const res = await fetch("/api/admin/notices");
-      const data = await res.json();
+      const [noticeRes, deptRes] = await Promise.all([
+        fetch("/api/admin/notices"),
+        fetch("/api/admin/departments"),
+      ]);
+      const data = await noticeRes.json();
+      const deptData = await deptRes.json();
       if (data.notices) setNotices(data.notices);
+      if (deptData.departments) setDepartments(deptData.departments);
     } catch (err) {
       toast.error("Failed to load notices");
     } finally {
@@ -62,6 +69,7 @@ export default function AdminNoticesPage() {
       title: "",
       description: "",
       createdBy: "Controller of Examinations",
+      departmentId: "",
       date: new Date().toISOString().split("T")[0],
     });
     setAddModalOpen(true);
@@ -74,6 +82,7 @@ export default function AdminNoticesPage() {
       title: n.title,
       description: n.description,
       createdBy: n.createdBy,
+      departmentId: n.departmentId || "",
       date: new Date(n.date).toISOString().split("T")[0],
     });
     setEditModalOpen(true);
@@ -102,7 +111,13 @@ export default function AdminNoticesPage() {
         return;
       }
 
-      toast.success("Notice Published", "Campus circular is now live for all students & faculty.");
+      const targetName = departments.find((d) => d.id === formData.departmentId)?.name;
+      toast.success(
+        "Notice Published",
+        targetName
+          ? `Circular sent exclusively to ${targetName} department.`
+          : "Campus circular is now live for all departments."
+      );
       setAddModalOpen(false);
       fetchNotices();
     } catch (err) {
@@ -176,6 +191,14 @@ export default function AdminNoticesPage() {
       ),
     },
     {
+      header: "Target Department",
+      cell: (n) => (
+        <Badge variant={n.department ? "info" : "success"} size="sm">
+          {n.department?.name || "All Departments"}
+        </Badge>
+      ),
+    },
+    {
       header: "Issued By",
       cell: (n) => (
         <Badge variant="gold" size="sm">
@@ -229,7 +252,7 @@ export default function AdminNoticesPage() {
         data={notices}
         columns={columns}
         searchPlaceholder="Search notices..."
-        searchKey={(n) => `${n.title} ${n.description} ${n.createdBy}`}
+        searchKey={(n) => `${n.title} ${n.description} ${n.createdBy} ${n.department?.name || "All Departments"}`}
         isLoading={isLoading}
         emptyMessage="No notices published."
         actionButton={
@@ -266,6 +289,16 @@ export default function AdminNoticesPage() {
               onChange={(e) => setFormData({ ...formData, createdBy: e.target.value })}
             />
           </div>
+
+          <Select
+            label="Target Department"
+            value={formData.departmentId}
+            onChange={(e) => setFormData({ ...formData, departmentId: e.target.value })}
+            options={[
+              { value: "", label: "All Departments (Campus-Wide)" },
+              ...departments.map((d) => ({ value: d.id, label: d.name })),
+            ]}
+          />
 
           <Input
             label="Notice Title"
@@ -309,6 +342,15 @@ export default function AdminNoticesPage() {
             required
             value={formData.createdBy}
             onChange={(e) => setFormData({ ...formData, createdBy: e.target.value })}
+          />
+          <Select
+            label="Target Department"
+            value={formData.departmentId}
+            onChange={(e) => setFormData({ ...formData, departmentId: e.target.value })}
+            options={[
+              { value: "", label: "All Departments (Campus-Wide)" },
+              ...departments.map((d) => ({ value: d.id, label: d.name })),
+            ]}
           />
           <Input
             label="Notice Title"

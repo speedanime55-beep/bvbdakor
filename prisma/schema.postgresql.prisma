@@ -44,6 +44,7 @@ model Department {
   courses  Course[]
   students Student[]
   teachers Teacher[]
+  notices  Notice[]
 }
 
 model Course {
@@ -199,13 +200,15 @@ model StudyMaterial {
 }
 
 model Notice {
-  id          String   @id @default(cuid())
-  noticeId    String   @unique
-  title       String
-  description String
-  createdBy   String
-  date        DateTime @default(now())
-  createdAt   DateTime @default(now())
+  id           String      @id @default(cuid())
+  noticeId     String      @unique
+  title        String
+  description  String
+  createdBy    String
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  date         DateTime    @default(now())
+  createdAt    DateTime    @default(now())
 }
 
 model Event {
@@ -763,4 +766,11 @@ model QRAttendanceRecord {
   markedAt  DateTime            @default(now())
 
   @@unique([sessionId, studentId])
+}
+
+model SiteContent {
+  key       String   @id
+  data      String
+  updatedBy String?
+  updatedAt DateTime @updatedAt
 }

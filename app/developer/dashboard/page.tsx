@@ -42,6 +42,7 @@ import {
   MessageSquare,
   Trash2,
   QrCode,
+  LayoutTemplate,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -360,17 +361,20 @@ export default function DevloperDashboard() {
             <p className="text-[10px] text-blue-400 font-bold">Manage Fee Structures →</p>
           </Link>
 
-          <div className="text-left p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-1">
+          <Link
+            href="/devloper/landing-editor"
+            className="text-left p-4 rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-amber-500/40 transition-all space-y-1 group block"
+          >
             <div className="flex items-center justify-between text-slate-500 text-[11px]">
-              <span>Attendance Gateway</span>
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span>Landing Page CMS</span>
+              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
             </div>
-            <p className="text-sm sm:text-base font-bold text-white flex items-center gap-1.5">
-              <QrCode className="w-4 h-4 text-emerald-400" />
-              <span>QR Attendance Active</span>
+            <p className="text-sm sm:text-base font-bold text-white flex items-center gap-1.5 group-hover:text-amber-400 transition-colors">
+              <LayoutTemplate className="w-4 h-4 text-amber-400" />
+              <span>Edit Public Site</span>
             </p>
-            <p className="text-[10px] text-emerald-400 font-bold">Hardware-Free • Legacy RFID Retired</p>
-          </div>
+            <p className="text-[10px] text-amber-400 font-bold">Teacher Profiles, Hero &amp; More →</p>
+          </Link>
         </div>
 
         {/* SECTION 1: THE 16 ADMIN CHECKLIST MODULES (FROM FOUNDER'S GUIDE PDF) */}
@@ -411,9 +415,9 @@ export default function DevloperDashboard() {
               </span>
             </Link>
 
-            {/* Module 2: Content Management (CMS) */}
+            {/* Module 2: Landing Page CMS & Content Management */}
             <Link
-              href="/admin/notices"
+              href="/devloper/landing-editor"
               className="p-5 bg-slate-900/90 border border-slate-800 hover:border-purple-500/60 rounded-2xl transition group block space-y-2.5"
             >
               <div className="flex items-center justify-between">
@@ -423,13 +427,13 @@ export default function DevloperDashboard() {
                 <FileText className="w-4 h-4 text-slate-500 group-hover:text-purple-400" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white group-hover:text-purple-400">Content Management</h3>
+                <h3 className="text-sm font-bold text-white group-hover:text-purple-400">Landing Page CMS</h3>
                 <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">
-                  Update notices, circulars, department listings, and campus events without code changes.
+                  Edit Teacher Profiles, Hero, About, Courses, Departments, Notices, Events, FAQs &amp; Contact.
                 </p>
               </div>
               <span className="text-[10px] text-purple-400 font-bold inline-flex items-center gap-1">
-                Manage Notices & Events →
+                Edit Homepage Live →
               </span>
             </Link>
 

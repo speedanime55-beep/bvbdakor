@@ -228,6 +228,11 @@ export interface NoticeItem {
   title: string;
   description: string;
   createdBy: string;
+  departmentId?: string | null;
+  department?: {
+    id: string;
+    name: string;
+  } | null;
   date: string | Date;
   createdAt: string | Date;
 }

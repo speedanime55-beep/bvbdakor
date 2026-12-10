@@ -38,9 +38,14 @@ export default function TeacherNoticesPage() {
             <div key={notice.id} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm p-6 hover:shadow-md transition-shadow">
               <div className="flex items-start justify-between gap-4 mb-3">
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white leading-tight">{notice.title}</h2>
-                <div className="flex items-center gap-2 bg-blue-50 dark:bg-blue-900/20 text-blue-600 px-3 py-1 rounded-full shrink-0">
-                  <Bell className="w-3.5 h-3.5" />
-                  <span className="text-[10px] font-bold tracking-wider">NOTICE</span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400">
+                    {notice.department?.name || "All Departments"}
+                  </span>
+                  <div className="flex items-center gap-2 bg-blue-50 dark:bg-blue-900/20 text-blue-600 px-3 py-1 rounded-full">
+                    <Bell className="w-3.5 h-3.5" />
+                    <span className="text-[10px] font-bold tracking-wider">NOTICE</span>
+                  </div>
                 </div>
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-400 mb-4 whitespace-pre-wrap">

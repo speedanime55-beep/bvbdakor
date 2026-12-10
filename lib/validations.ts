@@ -119,6 +119,7 @@ export const noticeSchema = z.object({
   title: z.string().min(3, "Title is required"),
   description: z.string().min(5, "Description is required"),
   createdBy: z.string().min(2, "Created By is required"),
+  departmentId: z.string().nullable().optional(),
   date: z.string().optional(),
 });
 

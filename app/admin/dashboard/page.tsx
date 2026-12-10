@@ -72,7 +72,7 @@ export default function AdminDashboardPage() {
           title="Total Students"
           value={stats.totalStudents}
           icon={<Users className="w-5 h-5" />}
-          change="+14% this term"
+          change="Live database count"
           isPositive={true}
           colorVariant="blue"
           subtitle="Enrolled UG/PG"
@@ -81,16 +81,16 @@ export default function AdminDashboardPage() {
           title="Total Faculty"
           value={stats.totalTeachers}
           icon={<UserCheck className="w-5 h-5" />}
-          change="100% active"
+          change="Active records"
           isPositive={true}
           colorVariant="amber"
-          subtitle="Across 5 Departments"
+          subtitle={`Across ${stats.totalDepartments} Departments`}
         />
         <StatCard
           title="Total Courses"
           value={stats.totalCourses}
           icon={<BookOpen className="w-5 h-5" />}
-          change="Updated recently"
+          change="Live catalog"
           isPositive={true}
           colorVariant="emerald"
           subtitle="Across all semesters"
@@ -108,22 +108,25 @@ export default function AdminDashboardPage() {
 
       {/* 2. RECHARTS VISUALIZATION GRID */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Multi-Year Student Enrollment Chart */}
+        {/* Live Department & Course Enrollment Chart */}
         <div className="lg:col-span-12 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                Student Enrollment Trend (2020 - 2026)
+                Live Enrollment &amp; Academic Distribution
               </h2>
               <p className="text-xs text-slate-500">
-                Annual growth across Engineering, Computing & Commerce
+                Real-time counts of enrolled students, faculty &amp; courses across departments and programmes
               </p>
             </div>
             <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300 border border-blue-200 dark:border-blue-900">
-              Growth: +114%
+              Total Enrolled: {stats.totalStudents}
             </span>
           </div>
-          <EnrollmentChart />
+          <EnrollmentChart
+            departments={data.departments || []}
+            courses={data.courses || []}
+          />
         </div>
       </div>
 

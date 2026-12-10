@@ -17,6 +17,7 @@ export async function GET(req: NextRequest) {
       recentNotices,
       recentEvents,
       departments,
+      courses,
       recentFeePayments,
     ] = await Promise.all([
       prisma.student.count(),
@@ -37,6 +38,15 @@ export async function GET(req: NextRequest) {
             select: { students: true, teachers: true, courses: true },
           },
         },
+        orderBy: { name: "asc" },
+      }),
+      prisma.course.findMany({
+        include: {
+          _count: {
+            select: { students: true, subjects: true },
+          },
+        },
+        orderBy: { courseName: "asc" },
       }),
       isSuperAdmin
         ? prisma.fee.findMany({
@@ -59,6 +69,7 @@ export async function GET(req: NextRequest) {
       recentNotices,
       recentEvents,
       departments,
+      courses,
       recentFeePayments,
     });
   } catch (err: any) {

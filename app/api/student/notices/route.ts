@@ -1,17 +1,22 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { requireStudent } from "@/lib/session";
 import { prisma } from "@/lib/db";
+import { listNoticesWithDepartment } from "@/lib/noticeHelpers";
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   const { session, error } = await requireStudent();
-  if (error || !session) return error;
+  if (error || !session) return error!;
 
   try {
-    const notices = await prisma.notice.findMany({
-      orderBy: { date: "desc" },
+    const student = await prisma.student.findUnique({
+      where: { userId: session.userId },
+      select: { departmentId: true },
     });
+
+    const notices = await listNoticesWithDepartment(student?.departmentId || null);
     return NextResponse.json({ notices });
-  } catch (err: any) {
+  } catch (err) {
+    console.error("Student notices GET error:", err);
     return NextResponse.json({ error: "Failed to fetch notices" }, { status: 500 });
   }
 }

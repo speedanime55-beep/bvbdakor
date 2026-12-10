@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireStudent } from "@/lib/session";
 import { prisma } from "@/lib/db";
+import { listNoticesWithDepartment } from "@/lib/noticeHelpers";
 
 export async function GET(req: NextRequest) {
   try {
@@ -51,10 +52,7 @@ export async function GET(req: NextRequest) {
         ? Math.min(100, Math.round((attendedQrRecords / totalQrSessions) * 100))
         : 0;
 
-    const notices = await prisma.notice.findMany({
-      orderBy: { createdAt: "desc" },
-      take: 3
-    });
+    const notices = await listNoticesWithDepartment(student.departmentId, 3);
 
     return NextResponse.json({
       success: true,

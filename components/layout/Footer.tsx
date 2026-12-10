@@ -15,7 +15,37 @@ import {
   Award,
 } from "lucide-react";
 
-export function Footer() {
+import { LandingPageContent } from "@/lib/landingContent";
+
+interface FooterProps {
+  contact?: Partial<LandingPageContent["contact"]>;
+  departmentNames?: string[];
+}
+
+export function Footer({ contact, departmentNames }: FooterProps = {}) {
+  const brandTitle = contact?.institutionName || "BHARATIY VIDHYA BHAVAN";
+  const footerDesc =
+    contact?.footerDescription ||
+    "Bharatiy Vidhya Bhavan Dakor is committed to academic excellence, ethical values, and holistic human development, nurturing future leaders and innovators.";
+  const accreditation =
+    contact?.accreditationText || "NAAC 'A+' Grade Accredited Institution";
+  const address =
+    contact?.address || "Bhavan's Campus, Station Road, Dakor - 388225, Gujarat, India";
+  const phone = contact?.phone || "+91 2699 244455 / +91 98251 23456";
+  const email = contact?.email?.split("/")[0]?.trim() || "info@bvb-dakor.ac.in";
+  const hours = contact?.hours || "Mon - Sat: 8:30 AM - 5:00 PM";
+  const deptList =
+    departmentNames && departmentNames.length > 0
+      ? departmentNames
+      : [
+          "Computer Science & Engineering",
+          "Information Technology",
+          "Commerce & Accountancy",
+          "Business Administration (BBA)",
+          "Science & Applied Mathematics",
+          "Training, Research & Placement Cell",
+        ];
+
   return (
     <footer className="bg-slate-950 text-slate-300 border-t border-slate-900 pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -27,8 +57,8 @@ export function Footer() {
                 <GraduationCap className="w-6 h-6" />
               </div>
               <div>
-                <div className="font-extrabold text-sm text-white tracking-tight leading-tight">
-                  BHARATIY VIDHYA BHAVAN
+                <div className="font-extrabold text-sm text-white tracking-tight leading-tight uppercase">
+                  {brandTitle}
                 </div>
                 <div className="text-[10px] font-semibold text-amber-400 uppercase tracking-widest">
                   Dakor Campus
@@ -36,11 +66,11 @@ export function Footer() {
               </div>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Bharatiy Vidhya Bhavan Dakor is committed to academic excellence, ethical values, and holistic human development, nurturing future leaders and innovators.
+              {footerDesc}
             </p>
             <div className="flex items-center gap-2 text-xs text-amber-400/90 font-medium pt-2">
               <Award className="w-4 h-4 text-amber-400" />
-              <span>NAAC 'A+' Grade Accredited Institution</span>
+              <span>{accreditation}</span>
             </div>
           </div>
 
@@ -94,12 +124,9 @@ export function Footer() {
               Departments
             </h4>
             <ul className="space-y-2 text-xs text-slate-400">
-              <li>Computer Science & Engineering</li>
-              <li>Information Technology</li>
-              <li>Commerce & Accountancy</li>
-              <li>Business Administration (BBA)</li>
-              <li>Science & Applied Mathematics</li>
-              <li>Training, Research & Placement Cell</li>
+              {deptList.map((deptName, idx) => (
+                <li key={idx}>{deptName}</li>
+              ))}
             </ul>
           </div>
 
@@ -111,19 +138,19 @@ export function Footer() {
             <div className="space-y-2.5 text-xs text-slate-400">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <span>Bhavan's Campus, Station Road, Dakor - 388225, Gujarat, India</span>
+                <span>{address}</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>+91 2699 244455 / +91 98251 23456</span>
+                <span>{phone}</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>info@bvb-dakor.ac.in</span>
+                <span>{email}</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Clock className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>Mon - Sat: 8:30 AM - 5:00 PM</span>
+                <span>{hours}</span>
               </div>
             </div>
 

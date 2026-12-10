@@ -2,14 +2,18 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
 import { noticeSchema } from "@/lib/validations";
+import {
+  ensureNoticeDepartmentColumn,
+  listNoticesWithDepartment,
+  normalizeDepartmentTarget,
+} from "@/lib/noticeHelpers";
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
-    const notices = await prisma.notice.findMany({
-      orderBy: { date: "desc" },
-    });
+    const notices = await listNoticesWithDepartment();
     return NextResponse.json({ notices });
   } catch (err: any) {
+    console.error("Admin Notices GET error:", err);
     return NextResponse.json({ error: "Failed to fetch notices" }, { status: 500 });
   }
 }
@@ -27,15 +31,45 @@ export async function POST(req: NextRequest) {
     }
 
     const data = result.data;
-    const notice = await prisma.notice.create({
+    const departmentId = normalizeDepartmentTarget(data.departmentId);
+
+    if (departmentId) {
+      const deptExists = await prisma.department.findUnique({
+        where: { id: departmentId },
+        select: { id: true },
+      });
+      if (!deptExists) {
+        return NextResponse.json({ error: "Selected department not found" }, { status: 400 });
+      }
+    }
+
+    const createPayload = {
       data: {
         noticeId: data.noticeId,
         title: data.title,
         description: data.description,
         createdBy: data.createdBy,
+        departmentId,
         date: data.date ? new Date(data.date) : new Date(),
       },
-    });
+      include: {
+        department: {
+          select: { id: true, name: true },
+        },
+      },
+    };
+
+    let notice;
+    try {
+      notice = await prisma.notice.create(createPayload);
+    } catch (innerErr: any) {
+      if (innerErr?.code === "P2022" || String(innerErr?.message || "").includes("departmentId")) {
+        await ensureNoticeDepartmentColumn();
+        notice = await prisma.notice.create(createPayload);
+      } else {
+        throw innerErr;
+      }
+    }
 
     return NextResponse.json({ success: true, notice }, { status: 201 });
   } catch (err: any) {
