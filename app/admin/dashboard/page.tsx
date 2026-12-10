@@ -24,28 +24,37 @@ import { Header } from "@/components/layout/Header";
 import { StatCard } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { EnrollmentChart } from "@/components/charts/EnrollmentChart";
-import { AttendancePieChart } from "@/components/charts/AttendancePieChart";
-import { PerformanceChart } from "@/components/charts/FeesBarChart";
 import { formatDate } from "@/lib/utils";
 
 export default function AdminDashboardPage() {
   const [data, setData] = useState<any>(null);
+  const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
+  const loadDashboard = () => {
+    setIsLoading(true);
+    setError(null);
     fetch("/api/admin/dashboard")
-      .then((res) => res.json())
-      .then((resData) => {
+      .then(async (res) => {
+        const resData = await res.json();
+        if (!res.ok || !resData?.stats) {
+          throw new Error(resData?.error || "Failed to load dashboard data");
+        }
         setData(resData);
         setIsLoading(false);
       })
-      .catch((err) => {
+      .catch((err: any) => {
         console.error(err);
+        setError(err?.message || "Unable to load Admin Dashboard");
         setIsLoading(false);
       });
+  };
+
+  useEffect(() => {
+    loadDashboard();
   }, []);
 
-  if (isLoading || !data) {
+  if (isLoading) {
     return (
       <div className="space-y-8 animate-pulse">
         <Header
@@ -53,6 +62,36 @@ export default function AdminDashboardPage() {
           subtitle="Real-time institutional metrics & academic monitoring for BVB Dakor"
         />
         <div className="h-64 bg-slate-100 dark:bg-slate-800 rounded-3xl"></div>
+      </div>
+    );
+  }
+
+  if (error || !data?.stats) {
+    return (
+      <div className="space-y-6">
+        <Header
+          title="Admin Overview Dashboard"
+          subtitle="Real-time institutional metrics & academic monitoring for BVB Dakor"
+        />
+        <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/40 text-center space-y-4">
+          <AlertCircle className="w-10 h-10 text-rose-500 mx-auto" />
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+            Could not load dashboard metrics
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            {error || "Please try reloading or signing in again."}
+          </p>
+          <div className="flex items-center justify-center gap-3">
+            <Button size="sm" onClick={loadDashboard}>
+              Retry
+            </Button>
+            <Link href="/admin/login">
+              <Button variant="outline" size="sm">
+                Back to Admin Login
+              </Button>
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }
@@ -160,9 +199,9 @@ export default function AdminDashboardPage() {
                 <Plus className="w-4 h-4 text-amber-400" />
               </Button>
             </Link>
-            <Link href="/admin/reports" className="block">
+            <Link href="/admin/courses" className="block">
               <Button variant="outline" size="sm" className="w-full justify-between border-slate-700 text-slate-200 hover:bg-slate-800">
-                <span>Generate CSV Reports</span>
+                <span>Manage Courses</span>
                 <ArrowRight className="w-4 h-4 text-emerald-400" />
               </Button>
             </Link>
@@ -209,7 +248,7 @@ export default function AdminDashboardPage() {
               <div key={e.id} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-xs space-y-1">
                 <div className="flex items-center justify-between text-[10px] text-blue-600 dark:text-blue-400 font-semibold">
                   <span>{formatDate(e.date)}</span>
-                  <span className="text-slate-400">{e.location.split(",")[0]}</span>
+                  <span className="text-slate-400">{(e.location || "").split(",")[0]}</span>
                 </div>
                 <p className="font-semibold text-slate-800 dark:text-slate-200 line-clamp-1">{e.title}</p>
               </div>

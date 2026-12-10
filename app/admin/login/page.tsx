@@ -27,9 +27,10 @@ export default function AdminLoginPage() {
       .then(data => {
         if (data.user) {
           const r = data.user.role;
-          if (r === "ADMIN") router.push("/admin/dashboard");
-          else if (r === "TEACHER") router.push("/teacher/dashboard");
-          else if (r === "STUDENT") router.push("/student/dashboard");
+          if (r === "SUPER_ADMIN") router.replace("/developer/dashboard");
+          else if (r === "ADMIN") router.replace("/admin/dashboard");
+          else if (r === "TEACHER") router.replace("/teacher/dashboard");
+          else if (r === "STUDENT") router.replace("/student/dashboard");
         }
       })
       .catch(() => {});
@@ -70,10 +71,8 @@ export default function AdminLoginPage() {
       }
 
       toast.success("Welcome back, Administrator!", "Redirecting to Admin Dashboard...");
-      setTimeout(() => {
-        router.push("/admin/dashboard");
-        router.refresh();
-      }, 800);
+      router.replace("/admin/dashboard");
+      router.refresh();
     } catch (err) {
       toast.error("Error", "Network connection failed. Please try again.");
       setIsLoading(false);

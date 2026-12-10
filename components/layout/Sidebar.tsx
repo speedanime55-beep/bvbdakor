@@ -227,12 +227,12 @@ export function Sidebar({ role, user }: SidebarProps) {
             }`}
           >
             <div className="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-xs shrink-0">
-              {user.name.charAt(0)}
+              {user?.name?.charAt(0) || "U"}
             </div>
             {!collapsed && (
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold text-white truncate">{user.name}</p>
-                <p className="text-[10px] text-slate-400 truncate">{user.email}</p>
+                <p className="text-xs font-semibold text-white truncate">{user?.name || "User"}</p>
+                <p className="text-[10px] text-slate-400 truncate">{user?.email || ""}</p>
               </div>
             )}
             {!collapsed && (<div className="flex items-center gap-1"><ThemeToggle /><button onClick={handleLogout} title="Log Out" className="p-1.5 text-slate-400 hover:text-rose-400 rounded-lg hover:bg-slate-800 transition-colors"><LogOut className="w-4 h-4" /></button></div>)}

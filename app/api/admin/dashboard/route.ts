@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
+import { listNoticesWithDepartment } from "@/lib/noticeHelpers";
 
 export async function GET(req: NextRequest) {
   const { session, error } = await requireAdmin();
@@ -24,10 +25,7 @@ export async function GET(req: NextRequest) {
       prisma.teacher.count(),
       prisma.course.count(),
       prisma.department.count(),
-      prisma.notice.findMany({
-        take: 4,
-        orderBy: { date: "desc" },
-      }),
+      listNoticesWithDepartment(null, 4),
       prisma.event.findMany({
         take: 3,
         orderBy: { date: "asc" },
