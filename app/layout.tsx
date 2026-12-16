@@ -4,26 +4,26 @@ import { ToastProvider } from "@/components/ui/ToastProvider";
 
 export const metadata: Metadata = {
   title: {
-    default: "Bharatiy Vidhya Bhavan Dakor | Official College Portal",
+    default: "Bhartiya Vidya Bhavan Dakor | Official College Portal",
     template: "%s | BVB Dakor",
   },
   description:
-    "Official Campus ERP & Management Portal for Bharatiy Vidhya Bhavan Dakor, Gujarat. NAAC A+ Accredited. Empowering Students, Building Futures.",
+    "Official Campus ERP & Management Portal for Bhartiya Vidya Bhavan Dakor, Gujarat. NAAC A+ Accredited. Empowering Students, Building Futures.",
   keywords: [
-    "BVB Dakor", "Bharatiy Vidhya Bhavan", "College Dakor", "BVB Gujarat",
+    "BVB Dakor", "Bhartiya Vidya Bhavan", "College Dakor", "BVB Gujarat",
     "NAAC A+ College", "Engineering College Gujarat", "GTU Affiliated College",
     "College ERP Portal", "Student Portal", "Campus Management System",
   ],
-  authors: [{ name: "Bharatiy Vidhya Bhavan Dakor", url: "https://bvb-dakor.ac.in" }],
+  authors: [{ name: "Bhartiya Vidya Bhavan Dakor", url: "https://bvb-dakor.ac.in" }],
   creator: "BVB Dakor",
-  publisher: "Bharatiy Vidhya Bhavan Dakor",
+  publisher: "Bhartiya Vidya Bhavan Dakor",
   metadataBase: new URL("https://bvb-dakor.ac.in"),
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: "https://bvb-dakor.ac.in",
-    siteName: "Bharatiy Vidhya Bhavan Dakor",
-    title: "Bharatiy Vidhya Bhavan Dakor | Official College Portal",
+    siteName: "Bhartiya Vidya Bhavan Dakor",
+    title: "Bhartiya Vidya Bhavan Dakor | Official College Portal",
     description:
       "NAAC A+ Accredited institution offering Engineering, Computing, Commerce & Science programmes. Official Campus ERP Portal.",
     images: [
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Bharatiy Vidhya Bhavan Dakor Campus",
+        alt: "Bhartiya Vidya Bhavan Dakor Campus",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bharatiy Vidhya Bhavan Dakor | Official College Portal",
+    title: "Bhartiya Vidya Bhavan Dakor | Official College Portal",
     description: "NAAC A+ Accredited College. Official Campus ERP & Student Portal.",
     images: ["/og-image.jpg"],
   },

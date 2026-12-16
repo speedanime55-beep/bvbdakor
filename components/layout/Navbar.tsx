@@ -109,7 +109,7 @@ export function Navbar() {
           </div>
           <div>
             <div className={`font-extrabold text-sm sm:text-base tracking-tight leading-tight ${isScrolled ? "text-slate-900 dark:text-white" : "text-white"}`}>
-              BHARATIY VIDHYA BHAVAN
+              BHARTIYA VIDYA BHAVAN
             </div>
             <div className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-widest">
               Dakor Campus

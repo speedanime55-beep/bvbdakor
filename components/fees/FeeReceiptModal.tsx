@@ -135,10 +135,10 @@ export function FeeReceiptModal({
               </div>
               <div className="text-center sm:text-left">
                 <p className="text-[11px] font-bold tracking-widest text-amber-700 uppercase">
-                  Bharatiya Vidya Bhavan Trust
+                  Bhartiyaa Vidya Bhavan Trust
                 </p>
                 <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-950 uppercase leading-tight">
-                  Bharatiy Vidhya Bhavan Dakor
+                  Bhartiya Vidya Bhavan Dakor
                 </h1>
                 <p className="text-xs text-slate-600 mt-0.5">
                   NAAC 'A+' Accredited Institution • Affiliated to Gujarat Technological University (GTU)
@@ -311,14 +311,14 @@ export function FeeReceiptModal({
                 Finance & Accounts Officer
               </p>
               <p className="text-[9px] text-slate-500">
-                Bharatiy Vidhya Bhavan Dakor
+                Bhartiya Vidya Bhavan Dakor
               </p>
             </div>
           </div>
 
           {/* Terms Footer */}
           <div className="text-center text-[9px] text-slate-400 border-t border-slate-100 pt-3">
-            This is an electronically generated and digitally authenticated official receipt issued under the authority of Bharatiy Vidhya Bhavan Dakor. No physical signature is required.
+            This is an electronically generated and digitally authenticated official receipt issued under the authority of Bhartiya Vidya Bhavan Dakor. No physical signature is required.
           </div>
         </div>
 

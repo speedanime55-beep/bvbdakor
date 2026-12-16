@@ -172,7 +172,7 @@ export default function StudentLoginPage() {
       </div>
 
       <div className="max-w-md mx-auto w-full text-center py-4 text-xs text-slate-500">
-        <p>Ac {new Date().getFullYear()} BHARATIY VIDHYA BHAVAN DAKOR</p>
+        <p>Ac {new Date().getFullYear()} BHARTIYA VIDYA BHAVAN DAKOR</p>
       </div>
     </div>
   );

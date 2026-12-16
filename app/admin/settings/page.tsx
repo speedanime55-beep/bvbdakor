@@ -137,7 +137,7 @@ export default function AdminSettingsPage() {
               onChange={(e) => setEmail(e.target.value)}
             />
             <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs text-slate-500">
-              Institution: <span className="font-bold text-slate-800 dark:text-slate-200">BHARATIY VIDHYA BHAVAN DAKOR</span>
+              Institution: <span className="font-bold text-slate-800 dark:text-slate-200">BHARTIYA VIDYA BHAVAN DAKOR</span>
             </div>
             <Button type="submit" variant="primary" leftIcon={<Save className="w-4 h-4" />}>
               Save Profile

@@ -3,8 +3,8 @@ import { Footer } from "@/components/layout/Footer";
 import { FileText, UserCheck, ShieldAlert, BookOpen, Gavel, AlertTriangle, Mail, Phone, MapPin } from "lucide-react";
 
 export const metadata = {
-  title: "Terms & Conditions | Bharatiy Vidhya Bhavan Dakor",
-  description: "Terms and Conditions for using the Bharatiy Vidhya Bhavan Dakor Campus ERP Portal and institutional website.",
+  title: "Terms & Conditions | Bhartiya Vidya Bhavan Dakor",
+  description: "Terms and Conditions for using the Bhartiya Vidya Bhavan Dakor Campus ERP Portal and institutional website.",
 };
 
 const sections = [
@@ -15,7 +15,7 @@ const sections = [
     bg: "bg-blue-50 dark:bg-blue-950/30",
     border: "border-blue-200 dark:border-blue-900",
     items: [
-      "Access to the BVB Dakor Campus ERP Portal is restricted to currently enrolled students, active teaching and non-teaching staff, and authorized administrative personnel of Bharatiy Vidhya Bhavan Dakor.",
+      "Access to the BVB Dakor Campus ERP Portal is restricted to currently enrolled students, active teaching and non-teaching staff, and authorized administrative personnel of Bhartiya Vidya Bhavan Dakor.",
       "Each user is issued a single, non-transferable account. Sharing of credentials is strictly prohibited and constitutes a disciplinary offence.",
       "Users must provide accurate and truthful information during registration. Submission of false information may result in immediate account termination and academic/legal action.",
       "Accounts are issued and managed by the College Administration. Students forfeit ERP access upon de-registration, withdrawal, or completion of their programme (after a grace period for record download).",
@@ -55,7 +55,7 @@ const sections = [
     bg: "bg-purple-50 dark:bg-purple-950/30",
     border: "border-purple-200 dark:border-purple-900",
     items: [
-      "All content on the BVB Dakor website and ERP portal — including text, graphics, logo, software code, and design — is the exclusive intellectual property of Bharatiy Vidhya Bhavan Dakor.",
+      "All content on the BVB Dakor website and ERP portal — including text, graphics, logo, software code, and design — is the exclusive intellectual property of Bhartiya Vidya Bhavan Dakor.",
       "Study materials, lecture notes, question banks, and academic resources uploaded by faculty remain the intellectual property of BVB Dakor and the respective faculty members. Redistribution or commercial use is prohibited.",
       "The BVB Dakor name, logo, and institutional marks may not be used in any form without explicit written permission from the Principal / Administration.",
       "Users retain ownership of original academic work they submit, but grant BVB Dakor a non-exclusive, perpetual licence to use such work for accreditation, archiving, and institutional assessment purposes.",
@@ -122,7 +122,7 @@ export default function TermsPage() {
         {/* Intro Card */}
         <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
           <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-            These Terms and Conditions ("Terms") constitute a legally binding agreement between you ("User") and <strong className="text-slate-900 dark:text-white">Bharatiy Vidhya Bhavan Dakor</strong> ("BVB Dakor", "Institution", "we", "us"), governing your access to and use of the Campus ERP Portal, the institutional website at <span className="text-blue-600 dark:text-blue-400">bvb-dakor.ac.in</span>, and all related digital services. If you do not agree to these Terms, please discontinue use immediately.
+            These Terms and Conditions ("Terms") constitute a legally binding agreement between you ("User") and <strong className="text-slate-900 dark:text-white">Bhartiya Vidya Bhavan Dakor</strong> ("BVB Dakor", "Institution", "we", "us"), governing your access to and use of the Campus ERP Portal, the institutional website at <span className="text-blue-600 dark:text-blue-400">bvb-dakor.ac.in</span>, and all related digital services. If you do not agree to these Terms, please discontinue use immediately.
           </p>
         </div>
 

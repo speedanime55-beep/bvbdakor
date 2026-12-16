@@ -3,8 +3,8 @@ import { Footer } from "@/components/layout/Footer";
 import { ShieldCheck, Eye, Lock, Database, Bell, Mail, Phone, MapPin } from "lucide-react";
 
 export const metadata = {
-  title: "Privacy Policy | Bharatiy Vidhya Bhavan Dakor",
-  description: "Privacy Policy of Bharatiy Vidhya Bhavan Dakor — how we collect, use, and protect your personal information.",
+  title: "Privacy Policy | Bhartiya Vidya Bhavan Dakor",
+  description: "Privacy Policy of Bhartiya Vidya Bhavan Dakor — how we collect, use, and protect your personal information.",
 };
 
 const sections = [
@@ -136,7 +136,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Bharatiy Vidhya Bhavan Dakor is committed to protecting the privacy and security of all members of our campus community.
+            Bhartiya Vidya Bhavan Dakor is committed to protecting the privacy and security of all members of our campus community.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
             <span>📅 Effective Date: January 1, 2025</span>
@@ -152,7 +152,7 @@ export default function PrivacyPolicyPage() {
         {/* Intro Card */}
         <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
           <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-            This Privacy Policy describes how <strong className="text-slate-900 dark:text-white">Bharatiy Vidhya Bhavan Dakor</strong> ("BVB Dakor", "we", "us", "our"), located at Bhavan's Campus, Station Road, Dakor – 388225, Gujarat, India, collects, uses, processes, and protects personal information through our Campus ERP Portal and institutional website. By using our services, you agree to the practices described in this policy.
+            This Privacy Policy describes how <strong className="text-slate-900 dark:text-white">Bhartiya Vidya Bhavan Dakor</strong> ("BVB Dakor", "we", "us", "our"), located at Bhavan's Campus, Station Road, Dakor – 388225, Gujarat, India, collects, uses, processes, and protects personal information through our Campus ERP Portal and institutional website. By using our services, you agree to the practices described in this policy.
           </p>
         </div>
 

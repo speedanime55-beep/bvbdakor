@@ -85,7 +85,7 @@ export default function RoleSelectionPage() {
             <span>Select Academic Portal</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-            Bharatiy Vidhya Bhavan Dakor ERP
+            Bhartiya Vidya Bhavan Dakor ERP
           </h1>
           <p className="text-sm text-slate-400">
             Please select your portal below to sign in to your dashboard.
@@ -147,7 +147,7 @@ export default function RoleSelectionPage() {
 
       {/* Footer info */}
       <div className="max-w-5xl mx-auto w-full text-center py-4 text-xs text-slate-500">
-        <p>© {new Date().getFullYear()} BHARATIY VIDHYA BHAVAN DAKOR. All Rights Reserved.</p>
+        <p>© {new Date().getFullYear()} BHARTIYA VIDYA BHAVAN DAKOR. All Rights Reserved.</p>
       </div>
     </div>
   );

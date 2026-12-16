@@ -45,7 +45,7 @@ export default function StudentProfilePage() {
     <div className="space-y-6 max-w-4xl">
       <div>
         <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">My Profile</h1>
-        <p className="text-sm text-slate-500 mt-1">Your academic profile at BHARATIY VIDHYA BHAVAN DAKOR</p>
+        <p className="text-sm text-slate-500 mt-1">Your academic profile at BHARTIYA VIDYA BHAVAN DAKOR</p>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6">

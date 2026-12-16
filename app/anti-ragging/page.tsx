@@ -3,7 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ShieldAlert, Phone, Mail, MapPin, AlertTriangle, FileText, Users, Gavel } from "lucide-react";
 
 export const metadata = {
-  title: "Anti-Ragging Cell | Bharatiy Vidhya Bhavan Dakor",
+  title: "Anti-Ragging Cell | Bhartiya Vidya Bhavan Dakor",
   description: "BVB Dakor's Anti-Ragging policy, committee members, and complaint procedures. Ragging is a punishable offence.",
 };
 
@@ -22,7 +22,7 @@ export default function AntiRaggingPage() {
           </div>
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white mb-4">Anti-Ragging Cell</h1>
           <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Bharatiy Vidhya Bhavan Dakor maintains a zero-tolerance policy against ragging in any form. Ragging is a cognizable offence punishable under UGC Regulations, 2009.
+            Bhartiya Vidya Bhavan Dakor maintains a zero-tolerance policy against ragging in any form. Ragging is a cognizable offence punishable under UGC Regulations, 2009.
           </p>
         </div>
       </section>

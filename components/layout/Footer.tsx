@@ -23,10 +23,10 @@ interface FooterProps {
 }
 
 export function Footer({ contact, departmentNames }: FooterProps = {}) {
-  const brandTitle = contact?.institutionName || "BHARATIY VIDHYA BHAVAN";
+  const brandTitle = contact?.institutionName || "BHARTIYA VIDYA BHAVAN";
   const footerDesc =
     contact?.footerDescription ||
-    "Bharatiy Vidhya Bhavan Dakor is committed to academic excellence, ethical values, and holistic human development, nurturing future leaders and innovators.";
+    "Bhartiya Vidya Bhavan Dakor is committed to academic excellence, ethical values, and holistic human development, nurturing future leaders and innovators.";
   const accreditation =
     contact?.accreditationText || "NAAC 'A+' Grade Accredited Institution";
   const address =
@@ -177,7 +177,7 @@ export function Footer({ contact, departmentNames }: FooterProps = {}) {
 
         <div className="mt-12 pt-8 border-t border-slate-900 flex flex-col items-center justify-between text-xs text-slate-500 gap-4">
           <div className="flex flex-col sm:flex-row items-center justify-between w-full gap-4">
-            <p>© {new Date().getFullYear()} BHARATIY VIDHYA BHAVAN DAKOR. All Rights Reserved.</p>
+            <p>© {new Date().getFullYear()} BHARTIYA VIDYA BHAVAN DAKOR. All Rights Reserved.</p>
             <div className="flex items-center gap-6">
               <a href="/privacy-policy" className="hover:text-slate-400 transition-colors">Privacy Policy</a>
               <a href="/terms" className="hover:text-slate-400 transition-colors">Terms of Service</a>

@@ -152,11 +152,11 @@ export const LANDING_CONTENT_KEY = "landing_page";
 export const DEFAULT_LANDING_CONTENT: LandingPageContent = {
   hero: {
     badge: "NAAC 'A+' Accredited Institution",
-    titleMain: "BHARATIY VIDHYA BHAVAN",
+    titleMain: "BHARTIYA VIDYA BHAVAN",
     titleHighlight: "DAKOR",
     tagline: '"Empowering Students. Building Futures."',
     description:
-      "Welcome to the official digital campus of Bharatiy Vidhya Bhavan Dakor. Combining deep-rooted cultural values with cutting-edge academic excellence in Engineering, Computing, Commerce, Management, and Pure Sciences.",
+      "Welcome to the official digital campus of Bhartiya Vidya Bhavan Dakor. Combining deep-rooted cultural values with cutting-edge academic excellence in Engineering, Computing, Commerce, Management, and Pure Sciences.",
     campusImageUrl:
       "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?w=800&auto=format&fit=crop&q=80",
     campusTag: "Bhavan's Heritage Campus",
@@ -173,12 +173,12 @@ export const DEFAULT_LANDING_CONTENT: LandingPageContent = {
     badge: "About The College",
     heading: "Fostering Universal Knowledge, Integrity & Modern Innovation",
     description:
-      'Bharatiy Vidhya Bhavan Dakor stands as a premier seat of higher learning in Gujarat, carrying forward Kulapati Dr. K. M. Munshi’s eternal motto: "Let noble thoughts come to us from all directions".',
+      'Bhartiya Vidya Bhavan Dakor stands as a premier seat of higher learning in Gujarat, carrying forward Kulapati Dr. K. M. Munshi’s eternal motto: "Let noble thoughts come to us from all directions".',
     imageUrl:
       "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format&fit=crop&q=80",
     legacyYears: "85+ Years",
     legacyText:
-      "Of national legacy in shaping enlightened minds under Bharatiya Vidya Bhavan.",
+      "Of national legacy in shaping enlightened minds under Bhartiyaa Vidya Bhavan.",
     missionTitle: "Our Mission",
     missionText:
       "To deliver multidisciplinary education that combines technological prowess, scientific reasoning, and strong ethical values.",
@@ -188,7 +188,7 @@ export const DEFAULT_LANDING_CONTENT: LandingPageContent = {
     principalQuote:
       '"At BVB Dakor, we do not merely impart textbook knowledge; we ignite the spark of critical thinking, moral responsibility, and global leadership in every student."',
     principalName: "Dr. K. N. Trivedi",
-    principalTitle: "Principal, Bharatiy Vidhya Bhavan Dakor",
+    principalTitle: "Principal, Bhartiya Vidya Bhavan Dakor",
     principalInitials: "KT",
   },
   coursesSection: {
@@ -492,7 +492,7 @@ export const DEFAULT_LANDING_CONTENT: LandingPageContent = {
     heading: "Contact BVB Dakor Campus",
     subheading:
       "Have questions regarding admissions, degree curriculum, or hostel accommodation? Reach out to our campus office.",
-    institutionName: "Bharatiy Vidhya Bhavan Dakor",
+    institutionName: "Bhartiya Vidya Bhavan Dakor",
     address: "Bhavan's Campus, Station Road, Dakor - 388225, Gujarat, India",
     phone: "+91 2699 244455 / +91 98251 23456",
     email: "info@bvb-dakor.ac.in / admissions@bvb-dakor.ac.in",
@@ -502,7 +502,7 @@ export const DEFAULT_LANDING_CONTENT: LandingPageContent = {
       "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=600&auto=format&fit=crop&q=80",
     mapLandmark: "500m from Dakor Railway Station",
     footerDescription:
-      "Bharatiy Vidhya Bhavan Dakor is committed to academic excellence, ethical values, and holistic human development, nurturing future leaders and innovators.",
+      "Bhartiya Vidya Bhavan Dakor is committed to academic excellence, ethical values, and holistic human development, nurturing future leaders and innovators.",
     accreditationText: "NAAC 'A+' Grade Accredited Institution",
   },
   reviewsSection: {
@@ -545,7 +545,7 @@ export const DEFAULT_LANDING_CONTENT: LandingPageContent = {
     items: [
       {
         q: "What undergraduate and postgraduate courses are offered at BVB Dakor?",
-        a: "Bharatiy Vidhya Bhavan Dakor offers UGC & AICTE approved programmes including B.Tech in Computer Science & Engineering, Information Technology, Mechanical Engineering, Electrical Engineering, and Civil Engineering, as well as BCA, BBA, B.Com, and M.Sc. curricula aligned with Gujarat Technological University (GTU).",
+        a: "Bhartiya Vidya Bhavan Dakor offers UGC & AICTE approved programmes including B.Tech in Computer Science & Engineering, Information Technology, Mechanical Engineering, Electrical Engineering, and Civil Engineering, as well as BCA, BBA, B.Com, and M.Sc. curricula aligned with Gujarat Technological University (GTU).",
       },
       {
         q: "What is the admission procedure and eligibility criteria?",
@@ -565,7 +565,7 @@ export const DEFAULT_LANDING_CONTENT: LandingPageContent = {
       },
       {
         q: "What is BVB Dakor's policy on anti-ragging and student safety?",
-        a: "Bharatiy Vidhya Bhavan Dakor enforces a strict zero-tolerance policy against ragging as mandated by UGC Regulations, 2009. We have an active Anti-Ragging Committee, 24x7 emergency helpline (1800-180-5522), and confidential reporting mechanisms.",
+        a: "Bhartiya Vidya Bhavan Dakor enforces a strict zero-tolerance policy against ragging as mandated by UGC Regulations, 2009. We have an active Anti-Ragging Committee, 24x7 emergency helpline (1800-180-5522), and confidential reporting mechanisms.",
       },
     ],
   },
@@ -638,6 +638,16 @@ export function mergeLandingContent(
   };
 }
 
+function normalizeInstitutionSpelling(rawJson: string): string {
+  return rawJson
+    .replace(/BHARATIY\s+VIDHYA\s+BHAVAN/g, "BHARTIYA VIDYA BHAVAN")
+    .replace(/Bharatiy\s+Vidhya\s+Bhavan/g, "Bhartiya Vidya Bhavan")
+    .replace(/BHARATIY/g, "BHARTIYA")
+    .replace(/Bharatiy/g, "Bhartiya")
+    .replace(/VIDHYA/g, "VIDYA")
+    .replace(/Vidhya/g, "Vidya");
+}
+
 export async function getLandingContentRecord(): Promise<{
   content: LandingPageContent;
   updatedAt: string | null;
@@ -650,7 +660,7 @@ export async function getLandingContentRecord(): Promise<{
     if (!row) {
       return { content: DEFAULT_LANDING_CONTENT, updatedAt: null, updatedBy: null };
     }
-    const parsed = JSON.parse(row.data);
+    const parsed = JSON.parse(normalizeInstitutionSpelling(row.data));
     return {
       content: mergeLandingContent(parsed),
       updatedAt: row.updatedAt.toISOString(),

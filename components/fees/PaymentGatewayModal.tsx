@@ -108,7 +108,7 @@ export function PaymentGatewayModal({
         key: orderData.key || "rzp_test_U2lTKnu7ypnKDf",
         amount: orderData.amount,
         currency: orderData.currency || "INR",
-        name: "BHARATIY VIDHYA BHAVAN DAKOR",
+        name: "BHARTIYA VIDYA BHAVAN DAKOR",
         description: `Semester ${student?.semester} College Fee Payment`,
         image: "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?w=128&auto=format&fit=crop&q=80",
         order_id: orderData.orderId,

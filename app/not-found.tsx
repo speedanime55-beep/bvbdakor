@@ -12,7 +12,7 @@ export default function NotFound() {
           <GraduationCap className="w-9 h-9" />
         </div>
         <div className="text-center">
-          <div className="font-extrabold text-sm text-white">BHARATIY VIDHYA BHAVAN</div>
+          <div className="font-extrabold text-sm text-white">BHARTIYA VIDYA BHAVAN</div>
           <div className="text-[11px] font-semibold text-amber-400 uppercase tracking-widest">Dakor Campus</div>
         </div>
       </div>
@@ -61,7 +61,7 @@ export default function NotFound() {
       </div>
 
       <p className="mt-10 text-xs text-slate-600">
-        © 2026 Bharatiy Vidhya Bhavan Dakor. All Rights Reserved.
+        © 2026 Bhartiya Vidya Bhavan Dakor. All Rights Reserved.
       </p>
     </div>
   );

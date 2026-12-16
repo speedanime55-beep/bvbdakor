@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("🌱 Starting database seeding for BHARATIY VIDHYA BHAVAN DAKOR...");
+  console.log("🌱 Starting database seeding for BHARTIYA VIDYA BHAVAN DAKOR...");
 
   // Clear existing records to ensure clean idempotent seed
   await prisma.bookIssue.deleteMany();

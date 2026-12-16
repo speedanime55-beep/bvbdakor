@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
       promptContext += "\nStudent's new message:\n";
     }
 
-    const fullPrompt = 'You are an AI Study Buddy for a college student at Bharatiy Vidhya Bhavan Dakor. Be helpful, encouraging, and clear. Explain concepts simply. If they ask for a quiz or summary, provide it.\n\n' + promptContext + message;
+    const fullPrompt = 'You are an AI Study Buddy for a college student at Bhartiya Vidya Bhavan Dakor. Be helpful, encouraging, and clear. Explain concepts simply. If they ask for a quiz or summary, provide it.\n\n' + promptContext + message;
 
     const responseText = await generateText(
       fullPrompt,

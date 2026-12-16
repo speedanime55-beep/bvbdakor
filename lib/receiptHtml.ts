@@ -326,8 +326,8 @@ export function buildFeeReceiptHtml({ payment, student }: FeeReceiptHtmlInput): 
           </svg>
         </div>
         <div>
-          <p class="trust-name">Bharatiya Vidya Bhavan Trust</p>
-          <h1 class="college-name">Bharatiy Vidhya Bhavan Dakor</h1>
+          <p class="trust-name">Bhartiyaa Vidya Bhavan Trust</p>
+          <h1 class="college-name">Bhartiya Vidya Bhavan Dakor</h1>
           <p class="college-sub">NAAC 'A+' Accredited Institution • Affiliated to Gujarat Technological University (GTU)</p>
           <p class="college-sub">Bhavan's Campus, Station Road, Dakor – 388225, Gujarat | Phone: +91 2699 244455</p>
         </div>
@@ -457,12 +457,12 @@ export function buildFeeReceiptHtml({ payment, student }: FeeReceiptHtmlInput): 
       <div class="sign-block">
         <div class="sign-line">Bhavan Accounts Office</div>
         <div style="font-size:10px; font-weight:700; color:#334155; text-transform:uppercase;">Finance &amp; Accounts Officer</div>
-        <div style="font-size:9px; color:#64748b;">Bharatiy Vidhya Bhavan Dakor</div>
+        <div style="font-size:9px; color:#64748b;">Bhartiya Vidya Bhavan Dakor</div>
       </div>
     </div>
 
     <div class="legal">
-      This is an electronically generated and digitally authenticated official receipt issued under the authority of Bharatiy Vidhya Bhavan Dakor. No physical signature is required.
+      This is an electronically generated and digitally authenticated official receipt issued under the authority of Bhartiya Vidya Bhavan Dakor. No physical signature is required.
     </div>
   </div>
 </body>

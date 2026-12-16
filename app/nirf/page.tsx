@@ -3,8 +3,8 @@ import { Footer } from "@/components/layout/Footer";
 import { FileText, Download, Award, Building, BarChart2 } from "lucide-react";
 
 export const metadata = {
-  title: "NIRF Disclosures | Bharatiy Vidhya Bhavan Dakor",
-  description: "National Institutional Ranking Framework (NIRF) data and statutory disclosures for Bharatiy Vidhya Bhavan Dakor.",
+  title: "NIRF Disclosures | Bhartiya Vidya Bhavan Dakor",
+  description: "National Institutional Ranking Framework (NIRF) data and statutory disclosures for Bhartiya Vidya Bhavan Dakor.",
 };
 
 const nirfReports = [
@@ -41,7 +41,7 @@ export default function NirfPage() {
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">Public Disclosure Statement</h2>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            In compliance with directives issued by the Ministry of Education (MoE), Government of India, Bharatiy Vidhya Bhavan Dakor submits comprehensive institutional data covering Teaching, Learning & Resources (TLR), Research and Professional Practice (RPC), Graduation Outcomes (GO), Outreach and Inclusivity (OI), and Peer Perception (PR).
+            In compliance with directives issued by the Ministry of Education (MoE), Government of India, Bhartiya Vidya Bhavan Dakor submits comprehensive institutional data covering Teaching, Learning & Resources (TLR), Research and Professional Practice (RPC), Graduation Outcomes (GO), Outreach and Inclusivity (OI), and Peer Perception (PR).
           </p>
         </div>
 
