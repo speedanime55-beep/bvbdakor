@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
+import { ensureStudentCategoryColumn, normalizeStudentCategory } from "@/lib/studentCategories";
 
 export async function GET(req: NextRequest) {
   const { session, error } = await requireAdmin();
@@ -13,6 +14,7 @@ export async function GET(req: NextRequest) {
 
   try {
     if (type === "students") {
+      await ensureStudentCategoryColumn();
       const students = await prisma.student.findMany({
         include: {
           course: true,
@@ -24,15 +26,16 @@ export async function GET(req: NextRequest) {
 
       if (format === "csv") {
         const header = isSuperAdmin
-          ? "Enrollment Number,Name,Email,Course,Semester,Total Fee,Paid Fee,Pending Due,Payment Status\n"
-          : "Enrollment Number,Name,Email,Course,Semester\n";
+          ? "Enrollment Number,Name,Email,Category,Course,Semester,Total Fee,Paid Fee,Pending Due,Payment Status\n"
+          : "Enrollment Number,Name,Email,Category,Course,Semester\n";
         const rows = students
           .map((s: any) => {
+            const cat = normalizeStudentCategory(s.category);
             if (!isSuperAdmin) {
-              return `"${s.enrollmentNumber}","${s.name}","${s.email}","${s.course?.courseName || ""}","${s.semester}"`;
+              return `"${s.enrollmentNumber}","${s.name}","${s.email}","${cat}","${s.course?.courseName || ""}","${s.semester}"`;
             }
             const fee = s.fees?.[0] || { totalFee: 45000, paidFee: 0, pendingFee: 45000, paymentStatus: "PENDING" };
-            return `"${s.enrollmentNumber}","${s.name}","${s.email}","${s.course?.courseName || ""}","${s.semester}","${fee.totalFee}","${fee.paidFee}","${fee.pendingFee}","${fee.paymentStatus}"`;
+            return `"${s.enrollmentNumber}","${s.name}","${s.email}","${cat}","${s.course?.courseName || ""}","${s.semester}","${fee.totalFee}","${fee.paidFee}","${fee.pendingFee}","${fee.paymentStatus}"`;
           })
           .join("\n");
 

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
 import { studentSchema } from "@/lib/validations";
+import { ensureStudentCategoryColumn, normalizeStudentCategory } from "@/lib/studentCategories";
 
 export async function PUT(req: NextRequest, props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
@@ -9,6 +10,7 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
   if (error) return error;
 
   try {
+    await ensureStudentCategoryColumn();
     const studentId = params.id;
     const body = await req.json();
 
@@ -41,6 +43,7 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
           courseId: body.courseId || undefined,
           semester: body.semester ? Number(body.semester) : undefined,
           year: body.year ? Number(body.year) : undefined,
+          category: body.category !== undefined ? normalizeStudentCategory(body.category) : undefined,
           address: body.address,
         },
         include: {
@@ -63,6 +66,7 @@ export async function DELETE(req: NextRequest, props: { params: Promise<{ id: st
   if (error) return error;
 
   try {
+    await ensureStudentCategoryColumn();
     const studentId = params.id;
     const student = await prisma.student.findUnique({
       where: { id: studentId },

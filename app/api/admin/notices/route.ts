@@ -3,7 +3,7 @@ import { requireAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
 import { noticeSchema } from "@/lib/validations";
 import {
-  ensureNoticeDepartmentColumn,
+  ensureNoticeColumns,
   listNoticesWithDepartment,
   normalizeDepartmentTarget,
 } from "@/lib/noticeHelpers";
@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
       notice = await prisma.notice.create(createPayload);
     } catch (innerErr: any) {
       if (innerErr?.code === "P2022" || String(innerErr?.message || "").includes("departmentId")) {
-        await ensureNoticeDepartmentColumn();
+        await ensureNoticeColumns();
         notice = await prisma.notice.create(createPayload);
       } else {
         throw innerErr;

@@ -75,6 +75,7 @@ export interface StudentItem {
   semester: number;
   year: number;
   enrollmentNumber: string;
+  category?: string;
   address?: string | null;
   profileImage?: string | null;
   userId: string;
@@ -230,6 +231,18 @@ export interface NoticeItem {
   createdBy: string;
   departmentId?: string | null;
   department?: {
+    id: string;
+    name: string;
+  } | null;
+  courseId?: string | null;
+  course?: {
+    id: string;
+    courseId: string;
+    courseName: string;
+  } | null;
+  semester?: number | null;
+  teacherId?: string | null;
+  teacher?: {
     id: string;
     name: string;
   } | null;

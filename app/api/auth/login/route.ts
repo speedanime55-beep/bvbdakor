@@ -8,6 +8,7 @@ import {
   recordFailedLoginAttempt,
   clearFailedLoginAttempts,
 } from "@/lib/rateLimit";
+import { ensureStudentCategoryColumn } from "@/lib/studentCategories";
 
 export async function POST(req: NextRequest) {
   try {
@@ -44,6 +45,7 @@ export async function POST(req: NextRequest) {
 
     const { email, password, role, rememberMe } = result.data;
     const normalizedEmail = email.trim().toLowerCase();
+    await ensureStudentCategoryColumn();
 
     // Search user by email or by associated studentId/teacherId
     let user = await prisma.user.findFirst({

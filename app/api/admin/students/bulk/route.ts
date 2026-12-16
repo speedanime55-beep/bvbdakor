@@ -2,12 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
 import bcrypt from "bcryptjs";
+import { ensureStudentCategoryColumn, normalizeStudentCategory } from "@/lib/studentCategories";
 
 export async function POST(req: NextRequest) {
   const { session, error } = await requireAdmin();
   if (error || !session) return error;
 
   try {
+    await ensureStudentCategoryColumn();
     const { students } = await req.json();
     if (!Array.isArray(students)) {
       return NextResponse.json({ error: "Invalid data format. Expected an array of students." }, { status: 400 });
@@ -22,6 +24,7 @@ export async function POST(req: NextRequest) {
       let password = Math.random().toString(36).slice(-8);
       let studentId = `STU-${new Date().getFullYear()}-${String(nextId).padStart(4, "0")}`;
       let enrollmentNumber = stu.enrollmentNumber || `ENR${new Date().getFullYear()}${String(nextId).padStart(4, "0")}`;
+      const category = normalizeStudentCategory(stu.category ?? stu.caste);
 
       try {
         // Check if email exists
@@ -52,6 +55,7 @@ export async function POST(req: NextRequest) {
             semester: Number(stu.semester) || 1,
             year: Number(stu.year) || 1,
             enrollmentNumber,
+            category,
             address: stu.address || null,
             userId: user.id,
           },
@@ -68,6 +72,7 @@ export async function POST(req: NextRequest) {
         Email: stu.email,
         "Student ID": status === "Success" ? studentId : "",
         "Enrollment Number": status === "Success" ? enrollmentNumber : "",
+        Category: category,
         Password: password,
         Status: status,
       });

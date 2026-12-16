@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
 import { noticeSchema } from "@/lib/validations";
-import { ensureNoticeDepartmentColumn, normalizeDepartmentTarget } from "@/lib/noticeHelpers";
+import { ensureNoticeColumns, normalizeDepartmentTarget } from "@/lib/noticeHelpers";
 
 export async function PUT(req: NextRequest, props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
@@ -51,7 +51,7 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
       updated = await prisma.notice.update(updatePayload);
     } catch (innerErr: any) {
       if (innerErr?.code === "P2022" || String(innerErr?.message || "").includes("departmentId")) {
-        await ensureNoticeDepartmentColumn();
+        await ensureNoticeColumns();
         updated = await prisma.notice.update(updatePayload);
       } else {
         throw innerErr;

@@ -2,8 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import {
-  User, Mail, Phone, MapPin, BookOpen, GraduationCap, Building2, Hash, Calendar,
+  User, Mail, Phone, MapPin, BookOpen, GraduationCap, Building2, Hash, Calendar, ShieldCheck,
 } from "lucide-react";
+import { normalizeStudentCategory } from "@/lib/studentCategories";
 
 function InfoRow({ icon: Icon, label, value }: any) {
   return (
@@ -72,6 +73,12 @@ export default function StudentProfilePage() {
               <span className="text-slate-500">Year</span>
               <span className="font-semibold text-slate-700 dark:text-slate-300">Year {student?.year}</span>
             </div>
+            <div className="flex justify-between text-xs">
+              <span className="text-slate-500">Category / Caste</span>
+              <span className="font-semibold text-slate-700 dark:text-slate-300">
+                {normalizeStudentCategory(student?.category)}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -79,6 +86,7 @@ export default function StudentProfilePage() {
         <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm p-6">
           <h3 className="text-sm font-bold text-slate-700 dark:text-slate-200 mb-2">Personal Information</h3>
           <InfoRow icon={User} label="Full Name" value={student?.name} />
+          <InfoRow icon={ShieldCheck} label="Category / Caste" value={normalizeStudentCategory(student?.category)} />
           <InfoRow icon={Mail} label="Email Address" value={student?.email} />
           <InfoRow icon={Phone} label="Phone Number" value={student?.phone} />
           <InfoRow icon={MapPin} label="Address" value={student?.address} />

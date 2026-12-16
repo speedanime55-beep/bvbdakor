@@ -4,8 +4,14 @@ import React, { useEffect, useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { useToast } from "@/components/ui/ToastProvider";
 import { Button } from "@/components/ui/Button";
+import { Badge } from "@/components/ui/Badge";
 import { Award, UserCircle, Search, Edit2, Download } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
+import {
+  STUDENT_CATEGORIES,
+  getCategoryBadgeVariant,
+  normalizeStudentCategory,
+} from "@/lib/studentCategories";
 
 function calculateGrade(marks: number, total: number) {
   const pct = (marks / total) * 100;
@@ -20,6 +26,7 @@ function calculateGrade(marks: number, total: number) {
 export default function TeacherResultsPage() {
   const [subjects, setSubjects] = useState<any[]>([]);
   const [selectedSubject, setSelectedSubject] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [examName, setExamName] = useState("Mid-Term 2026");
   const [students, setStudents] = useState<any[]>([]);
   const [results, setResults] = useState<any[]>([]);
@@ -121,6 +128,10 @@ export default function TeacherResultsPage() {
     );
   }
 
+  const filteredStudents = students.filter((s) =>
+    selectedCategory ? normalizeStudentCategory(s.category) === selectedCategory : true
+  );
+
   return (
     <div className="space-y-6">
       <Header title="Manage Results" subtitle="Record student performance and grades" />
@@ -150,6 +161,21 @@ export default function TeacherResultsPage() {
               className="w-full text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 outline-none focus:border-blue-500"
               placeholder="e.g. Mid-Term 2026"
             />
+          </div>
+          <div className="w-full sm:w-48">
+            <label className="block text-xs font-semibold text-slate-500 mb-1">Filter by Category</label>
+            <select
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              className="w-full text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 outline-none focus:border-blue-500"
+            >
+              <option value="">All Categories</option>
+              {STUDENT_CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
         {subjects.find((s) => s.id === selectedSubject) && (
@@ -212,13 +238,14 @@ export default function TeacherResultsPage() {
                 setTimeout(() => {
                   const activeSub = subjects.find(sub => sub.id === selectedSubject);
                   const csvData = [
-                    ["Student Name", "Student ID", "Class", "Semester", "Subject", "Exam", "Marks", "Grade"],
-                    ...students.map(s => {
+                    ["Student Name", "Student ID", "Category", "Class", "Semester", "Subject", "Exam", "Marks", "Grade"],
+                    ...filteredStudents.map(s => {
                       const r = results.find(res => res.studentId === s.id && res.examName === examName);
                       const marksStr = r && r.marksObtained !== undefined ? `${r.marksObtained}/${r.totalMarks}` : "Not Entered";
                       return [
                         s.name,
                         s.studentId,
+                        normalizeStudentCategory(s.category),
                         activeSub?.course?.courseName || "",
                         `Sem ${activeSub?.semester || ""}`,
                         activeSub?.subjectName || "",
@@ -253,16 +280,17 @@ export default function TeacherResultsPage() {
               <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800">
                 <th className="py-3 px-4 text-xs font-semibold text-slate-500 uppercase">Student Name</th>
                 <th className="py-3 px-4 text-xs font-semibold text-slate-500 uppercase">Student ID</th>
+                <th className="py-3 px-4 text-xs font-semibold text-slate-500 uppercase">Category</th>
                 <th className="py-3 px-4 text-xs font-semibold text-slate-500 uppercase">Marks</th>
                 <th className="py-3 px-4 text-xs font-semibold text-slate-500 uppercase">Grade</th>
                 <th className="py-3 px-4 text-xs font-semibold text-slate-500 uppercase text-right">Action</th>
               </tr>
             </thead>
             <tbody className="text-sm">
-              {students.length === 0 ? (
-                <tr><td colSpan={5} className="py-8 text-center text-slate-500">No students enrolled in this course/semester.</td></tr>
+              {filteredStudents.length === 0 ? (
+                <tr><td colSpan={6} className="py-8 text-center text-slate-500">No students match the selected class/category filter.</td></tr>
               ) : (
-                students.map((student) => {
+                filteredStudents.map((student) => {
                   const res = results.find((r) => r.studentId === student.id && r.examName === examName);
                   return (
                     <tr key={student.id} className="border-b border-slate-50 dark:border-slate-800 last:border-0 hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
@@ -270,6 +298,11 @@ export default function TeacherResultsPage() {
                         {student.name}
                       </td>
                       <td className="py-3 px-4 text-slate-500 font-mono text-xs">{student.studentId}</td>
+                      <td className="py-3 px-4">
+                        <Badge variant={getCategoryBadgeVariant(student.category)} size="sm">
+                          {normalizeStudentCategory(student.category)}
+                        </Badge>
+                      </td>
                       <td className="py-3 px-4">
                         {res ? (
                           <span className="font-bold text-blue-600 dark:text-blue-400">{res.marksObtained} / {res.totalMarks}</span>

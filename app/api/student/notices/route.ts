@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireStudent } from "@/lib/session";
 import { prisma } from "@/lib/db";
-import { listNoticesWithDepartment } from "@/lib/noticeHelpers";
+import { listNoticesForStudent } from "@/lib/noticeHelpers";
 
 export async function GET() {
   const { session, error } = await requireStudent();
@@ -10,10 +10,14 @@ export async function GET() {
   try {
     const student = await prisma.student.findUnique({
       where: { userId: session.userId },
-      select: { departmentId: true },
+      select: { departmentId: true, courseId: true, semester: true },
     });
 
-    const notices = await listNoticesWithDepartment(student?.departmentId || null);
+    const notices = await listNoticesForStudent({
+      departmentId: student?.departmentId || null,
+      courseId: student?.courseId || null,
+      semester: student?.semester ?? null,
+    });
     return NextResponse.json({ notices });
   } catch (err) {
     console.error("Student notices GET error:", err);

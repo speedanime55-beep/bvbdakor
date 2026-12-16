@@ -67,7 +67,7 @@ export default function DevloperDashboard() {
     publicAdmissions: true,
     aiGeminiAssistant: true,
     razorpayTestMode: true,
-    qrAttendanceSystem: true,
+    rfidAttendanceSystem: true,
     studentRegistration: true,
   });
 
@@ -359,6 +359,21 @@ export default function DevloperDashboard() {
               <span>Razorpay Active</span>
             </p>
             <p className="text-[10px] text-blue-400 font-bold">Manage Fee Structures →</p>
+          </Link>
+
+          <Link
+            href="/admin/rfid-attendance"
+            className="text-left p-4 rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition-all space-y-1 group block"
+          >
+            <div className="flex items-center justify-between text-slate-500 text-[11px]">
+              <span>IoT Hardware Scanner</span>
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            </div>
+            <p className="text-sm sm:text-base font-bold text-white flex items-center gap-1.5 group-hover:text-emerald-400 transition-colors">
+              <Wifi className="w-4 h-4 text-emerald-400" />
+              <span>Smart RFID Active</span>
+            </p>
+            <p className="text-[10px] text-emerald-400 font-bold">Cards, Simulator &amp; .ino →</p>
           </Link>
 
           <Link

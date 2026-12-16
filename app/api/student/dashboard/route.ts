@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireStudent } from "@/lib/session";
 import { prisma } from "@/lib/db";
-import { listNoticesWithDepartment } from "@/lib/noticeHelpers";
+import { listNoticesForStudent } from "@/lib/noticeHelpers";
 
 export async function GET(req: NextRequest) {
   try {
@@ -35,24 +35,34 @@ export async function GET(req: NextRequest) {
       }
     });
 
-    const [totalQrSessions, attendedQrRecords] = await Promise.all([
-      prisma.qRAttendanceSession.count({
-        where: { courseId: student.courseId, semester: student.semester }
+    const [classDistinctDays, studentDistinctDays] = await Promise.all([
+      prisma.rFIDAttendance.findMany({
+        where: { student: { courseId: student.courseId, semester: student.semester } },
+        distinct: ["dateKey"],
+        select: { dateKey: true },
       }),
-      prisma.qRAttendanceRecord.count({
-        where: {
-          studentId: student.id,
-          session: { courseId: student.courseId, semester: student.semester }
-        }
-      })
+      prisma.rFIDAttendance.findMany({
+        where: { studentId: student.id },
+        distinct: ["dateKey"],
+        select: { dateKey: true },
+      }),
     ]);
 
+    const totalClassDays = Math.max(classDistinctDays.length, studentDistinctDays.length);
+    const attendedDays = studentDistinctDays.length;
     const attendancePercentage =
-      totalQrSessions > 0
-        ? Math.min(100, Math.round((attendedQrRecords / totalQrSessions) * 100))
+      totalClassDays > 0
+        ? Math.min(100, Math.round((attendedDays / totalClassDays) * 100))
         : 0;
 
-    const notices = await listNoticesWithDepartment(student.departmentId, 3);
+    const notices = await listNoticesForStudent(
+      {
+        departmentId: student.departmentId,
+        courseId: student.courseId,
+        semester: student.semester,
+      },
+      3
+    );
 
     return NextResponse.json({
       success: true,
@@ -68,8 +78,8 @@ export async function GET(req: NextRequest) {
         subjects: subjectsCount,
         pendingAssignments,
         attendancePercentage,
-        attendedQrRecords,
-        totalQrSessions,
+        attendedDays,
+        totalClassDays,
       },
       notices
     });

@@ -57,10 +57,11 @@ model Course {
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 
-  subjects             Subject[]
-  students             Student[]
-  timetables           Timetable[]
-  qrAttendanceSessions QRAttendanceSession[]
+  subjects        Subject[]
+  students        Student[]
+  timetables      Timetable[]
+  rfidSessions    RFIDSession[]
+  notices         Notice[]
 }
 
 model Teacher {
@@ -87,7 +88,8 @@ model Teacher {
   timetables     Timetable[]
   bookIssues           BookIssue[]
   results              Result[]
-  qrAttendanceSessions QRAttendanceSession[]
+  rfidSessions         RFIDSession[]
+  notices              Notice[]
 }
 
 model Student {
@@ -103,8 +105,10 @@ model Student {
   semester         Int        @default(1)
   year             Int        @default(1)
   enrollmentNumber String     @unique
+  category         String     @default("General")
   address          String?
   profileImage     String?
+  rfidUid          String?    @unique
   userId           String     @unique
   user             User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt        DateTime   @default(now())
@@ -133,7 +137,7 @@ model Student {
   quizAttempts          QuizAttempt[]
   quizMistakes          QuizMistake[]
   quizStats             QuizPlayerStats?
-  qrAttendanceRecords   QRAttendanceRecord[]
+  rfidAttendances       RFIDAttendance[]
 }
 
 model Subject {
@@ -153,7 +157,7 @@ model Subject {
   timetables     Timetable[]
   results              Result[]
   notes                Note[]
-  qrAttendanceSessions QRAttendanceSession[]
+  rfidSessions         RFIDSession[]
 }
 
 model Assignment {
@@ -206,6 +210,11 @@ model Notice {
   createdBy    String
   departmentId String?
   department   Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  courseId     String?
+  course       Course?     @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  semester     Int?
+  teacherId    String?
+  teacher      Teacher?    @relation(fields: [teacherId], references: [id], onDelete: SetNull)
   date         DateTime    @default(now())
   createdAt    DateTime    @default(now())
 }
@@ -735,36 +744,47 @@ model QuizPlayerStats {
 }
 
 // ==========================================
-// QR CODE BASED ATTENDANCE SYSTEM
+// IOT SMART RFID ATTENDANCE SYSTEM
 // ==========================================
 
-model QRAttendanceSession {
-  id           String               @id @default(cuid())
-  qrToken      String               @unique
+model RFIDSession {
+  id           String           @id @default(cuid())
   teacherId    String
-  teacher      Teacher              @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  teacher      Teacher          @relation(fields: [teacherId], references: [id], onDelete: Cascade)
   courseId     String
-  course       Course               @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  course       Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
   subjectId    String?
-  subject      Subject?             @relation(fields: [subjectId], references: [id], onDelete: SetNull)
-  semester     Int                  @default(1)
+  subject      Subject?         @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  semester     Int              @default(1)
   lectureTitle String
-  isActive     Boolean              @default(true)
-  expiresAt    DateTime
-  createdAt    DateTime             @default(now())
-  records      QRAttendanceRecord[]
+  isActive     Boolean          @default(true)
+  createdAt    DateTime         @default(now())
+  endedAt      DateTime?
+  attendances  RFIDAttendance[]
 }
 
-model QRAttendanceRecord {
-  id        String              @id @default(cuid())
-  sessionId String
-  session   QRAttendanceSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
-  studentId String
-  student   Student             @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  status    String              @default("PRESENT")
-  markedAt  DateTime            @default(now())
+model RFIDAttendance {
+  id          String       @id @default(cuid())
+  studentId   String
+  student     Student      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  sessionId   String?
+  session     RFIDSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  cardUid     String
+  dateKey     String
+  lectureKey  String       @default("DAILY")
+  subjectName String?
+  deviceName  String       @default("NodeMCU-RC522")
+  status      String       @default("PRESENT")
+  markedAt    DateTime     @default(now())
 
-  @@unique([sessionId, studentId])
+  @@unique([studentId, dateKey, lectureKey])
+}
+
+model RFIDUnknownScan {
+  id         String   @id @default(cuid())
+  cardUid    String
+  deviceName String   @default("NodeMCU-RC522")
+  scannedAt  DateTime @default(now())
 }
 
 model SiteContent {

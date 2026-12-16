@@ -17,6 +17,7 @@ export const studentSchema = z.object({
   semester: z.coerce.number().min(1).max(8),
   year: z.coerce.number().min(1).max(4),
   enrollmentNumber: z.string().min(4, "Enrollment number is required"),
+  category: z.string().optional(),
   address: z.string().optional(),
   password: z.string().min(6, "Password must be at least 6 characters").optional(),
   isClassTeacher: z.boolean().optional(),
@@ -120,6 +121,14 @@ export const noticeSchema = z.object({
   description: z.string().min(5, "Description is required"),
   createdBy: z.string().min(2, "Created By is required"),
   departmentId: z.string().nullable().optional(),
+  date: z.string().optional(),
+});
+
+export const teacherNoticeSchema = z.object({
+  title: z.string().min(3, "Notice title must be at least 3 characters"),
+  description: z.string().min(5, "Notice description must be at least 5 characters"),
+  courseId: z.string().min(1, "Please select one of your assigned classes"),
+  semester: z.coerce.number().int().min(1).max(12),
   date: z.string().optional(),
 });
 

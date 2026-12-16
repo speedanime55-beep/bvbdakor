@@ -30,7 +30,7 @@ import { BrainCircuit,
   ChevronRight,
   Menu, Sparkles, Briefcase,
   X,
-  QrCode,
+  Wifi,
 } from "lucide-react";
 import { useToast } from "../ui/ToastProvider";
 
@@ -73,6 +73,7 @@ export function Sidebar({ role, user }: SidebarProps) {
     { label: "Subjects", href: "/admin/subjects", icon: FileText },
     { label: "Timetable", href: "/admin/timetable", icon: Clock },
     { label: "AI Control Center", href: "/admin/ai-control", icon: Sparkles },
+    { label: "RFID Attendance", href: "/admin/rfid-attendance", icon: Wifi },
     ...(user?.role === "SUPER_ADMIN"
       ? [{ label: "Fee Management", href: "/admin/fees", icon: CreditCard }]
       : []),
@@ -83,7 +84,7 @@ export function Sidebar({ role, user }: SidebarProps) {
 
   const teacherNav = [
     { label: "Dashboard", href: "/teacher/dashboard", icon: LayoutDashboard },
-    { label: "QR Attendance", href: "/teacher/qr-attendance", icon: QrCode },
+    { label: "RFID Attendance", href: "/teacher/rfid-attendance", icon: Wifi },
     { label: "My Classes & Students", href: "/teacher/classes", icon: Users },
     { label: "Assignments", href: "/teacher/assignments", icon: FileText },
     { label: "Study Materials", href: "/teacher/materials", icon: FolderDown },
@@ -95,7 +96,7 @@ export function Sidebar({ role, user }: SidebarProps) {
   ];
     const studentNav = [
     { label: "Dashboard", href: "/student/dashboard", icon: LayoutDashboard },
-    { label: "QR Attendance", href: "/student/qr-attendance", icon: QrCode },
+    { label: "RFID Attendance", href: "/student/rfid-attendance", icon: Wifi },
     { label: "My Profile", href: "/student/profile", icon: User },
     { label: "Enrolled Subjects", href: "/student/subjects", icon: BookMarked },
     { label: "Class Timetable", href: "/student/timetable", icon: Clock },

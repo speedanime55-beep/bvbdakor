@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
 import { studentSchema } from "@/lib/validations";
 import { hashPassword } from "@/lib/auth";
+import { ensureStudentCategoryColumn, normalizeStudentCategory } from "@/lib/studentCategories";
 
 export async function GET(req: NextRequest) {
   const { session, error } = await requireAdmin();
@@ -11,6 +12,7 @@ export async function GET(req: NextRequest) {
   const isSuperAdmin = session.role === "SUPER_ADMIN";
 
   try {
+    await ensureStudentCategoryColumn();
     const students = await prisma.student.findMany({
       include: {
         department: true,
@@ -36,6 +38,7 @@ export async function POST(req: NextRequest) {
   if (error) return error;
 
   try {
+    await ensureStudentCategoryColumn();
     const body = await req.json();
     const result = studentSchema.safeParse(body);
 
@@ -72,6 +75,7 @@ export async function POST(req: NextRequest) {
           semester: data.semester,
           year: data.year,
           enrollmentNumber: data.enrollmentNumber,
+          category: normalizeStudentCategory(data.category),
           address: data.address,
           userId: user.id,
         },

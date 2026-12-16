@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireTeacher } from "@/lib/session";
 import { prisma } from "@/lib/db";
+import { ensureStudentCategoryColumn } from "@/lib/studentCategories";
 
 export async function GET(req: NextRequest) {
   const { session, error } = await requireTeacher();
   if (error || !session) return error;
 
   try {
+    await ensureStudentCategoryColumn();
     const teacher = await prisma.teacher.findFirst({
       where: { userId: session.userId },
       include: {

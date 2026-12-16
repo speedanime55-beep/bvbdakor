@@ -9,6 +9,7 @@ import {
   Phone,
   Eye,
   GraduationCap,
+  Search,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Button } from "@/components/ui/Button";
@@ -16,6 +17,11 @@ import { Badge } from "@/components/ui/Badge";
 import { Modal } from "@/components/ui/Modal";
 import { useToast } from "@/components/ui/ToastProvider";
 import { SubjectItem, StudentItem } from "@/lib/types";
+import {
+  STUDENT_CATEGORIES,
+  getCategoryBadgeVariant,
+  normalizeStudentCategory,
+} from "@/lib/studentCategories";
 
 export default function TeacherClassesPage() {
   const toast = useToast();
@@ -23,6 +29,8 @@ export default function TeacherClassesPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [selectedSubject, setSelectedSubject] = useState<any | null>(null);
   const [activeStudent, setActiveStudent] = useState<any | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
+  const [searchQuery, setSearchQuery] = useState<string>("");
 
   useEffect(() => {
     fetch("/api/teacher/classes")
@@ -41,6 +49,21 @@ export default function TeacherClassesPage() {
   }, []);
 
   const enrolledStudents = selectedSubject?.course?.students || [];
+  const categoryCounts = STUDENT_CATEGORIES.reduce<Record<string, number>>((acc, cat) => {
+    acc[cat] = enrolledStudents.filter((st: any) => normalizeStudentCategory(st.category) === cat).length;
+    return acc;
+  }, {});
+  const filteredStudents = enrolledStudents.filter((st: any) => {
+    const matchesCategory =
+      selectedCategory === "ALL" || normalizeStudentCategory(st.category) === selectedCategory;
+    const q = searchQuery.trim().toLowerCase();
+    const matchesQuery =
+      !q ||
+      st.name?.toLowerCase().includes(q) ||
+      st.studentId?.toLowerCase().includes(q) ||
+      st.enrollmentNumber?.toLowerCase().includes(q);
+    return matchesCategory && matchesQuery;
+  });
 
   return (
     <div className="space-y-6">
@@ -88,19 +111,66 @@ export default function TeacherClassesPage() {
       {/* Students List for selected class */}
       {selectedSubject && (
         <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 Class Roster: {selectedSubject.subjectName} ({selectedSubject.subjectId})
               </h3>
               <p className="text-xs text-slate-500">
-                {selectedSubject.course?.courseName} • Total Enrolled: {enrolledStudents.length} Students
+                {selectedSubject.course?.courseName} • Showing {filteredStudents.length} of {enrolledStudents.length} Students
               </p>
+            </div>
+            <div className="relative w-full sm:w-64">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search student, ID, roll no..."
+                className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white outline-none focus:border-amber-500"
+              />
             </div>
           </div>
 
+          {/* Category / Caste Filter */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">
+              Filter by Caste / Category:
+            </span>
+            <button
+              type="button"
+              onClick={() => setSelectedCategory("ALL")}
+              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all border ${
+                selectedCategory === "ALL"
+                  ? "bg-amber-600 text-white border-amber-600 shadow-sm"
+                  : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400"
+              }`}
+            >
+              All ({enrolledStudents.length})
+            </button>
+            {STUDENT_CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-3 py-1 rounded-full text-xs font-semibold transition-all border ${
+                  selectedCategory === cat
+                    ? "bg-amber-600 text-white border-amber-600 shadow-sm"
+                    : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400"
+                }`}
+              >
+                {cat} ({categoryCounts[cat] || 0})
+              </button>
+            ))}
+          </div>
+
+          {filteredStudents.length === 0 ? (
+            <div className="py-10 text-center text-xs text-slate-500">
+              No students found in {selectedCategory === "ALL" ? "this class" : `${selectedCategory} category`}.
+            </div>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {enrolledStudents.map((st: any) => (
+            {filteredStudents.map((st: any) => (
               <div
                 key={st.id}
                 className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 hover:border-amber-500/40 transition-all flex flex-col justify-between space-y-3"
@@ -110,9 +180,14 @@ export default function TeacherClassesPage() {
                     {st.name.charAt(0)}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-bold text-sm text-slate-900 dark:text-white truncate">
-                      {st.name}
-                    </h4>
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="font-bold text-sm text-slate-900 dark:text-white truncate">
+                        {st.name}
+                      </h4>
+                      <Badge variant={getCategoryBadgeVariant(st.category)} size="sm">
+                        {normalizeStudentCategory(st.category)}
+                      </Badge>
+                    </div>
                     <p className="text-xs text-slate-400 font-mono">{st.studentId}</p>
                     <p className="text-[11px] text-slate-500 truncate mt-0.5">
                       Roll: {st.enrollmentNumber}
@@ -134,6 +209,7 @@ export default function TeacherClassesPage() {
               </div>
             ))}
           </div>
+          )}
         </div>
       )}
 
@@ -160,6 +236,12 @@ export default function TeacherClassesPage() {
             </div>
 
             <div className="space-y-2 text-slate-600 dark:text-slate-300">
+              <p className="flex items-center gap-2">
+                Category / Caste:{" "}
+                <Badge variant={getCategoryBadgeVariant(activeStudent.category)} size="sm">
+                  {normalizeStudentCategory(activeStudent.category)}
+                </Badge>
+              </p>
               <p>
                 Email: <span className="font-semibold text-slate-800 dark:text-slate-200">{activeStudent.email}</span>
               </p>

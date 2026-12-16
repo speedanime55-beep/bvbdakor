@@ -191,12 +191,21 @@ export default function AdminNoticesPage() {
       ),
     },
     {
-      header: "Target Department",
-      cell: (n) => (
-        <Badge variant={n.department ? "info" : "success"} size="sm">
-          {n.department?.name || "All Departments"}
-        </Badge>
-      ),
+      header: "Target Audience",
+      cell: (n) => {
+        if (n.course) {
+          return (
+            <Badge variant="warning" size="sm">
+              {n.course.courseId} Sem {n.semester} (Faculty)
+            </Badge>
+          );
+        }
+        return (
+          <Badge variant={n.department ? "info" : "success"} size="sm">
+            {n.department?.name || "All Departments"}
+          </Badge>
+        );
+      },
     },
     {
       header: "Issued By",
@@ -252,7 +261,7 @@ export default function AdminNoticesPage() {
         data={notices}
         columns={columns}
         searchPlaceholder="Search notices..."
-        searchKey={(n) => `${n.title} ${n.description} ${n.createdBy} ${n.department?.name || "All Departments"}`}
+        searchKey={(n) => `${n.title} ${n.description} ${n.createdBy} ${n.course?.courseId || n.department?.name || "All Departments"}`}
         isLoading={isLoading}
         emptyMessage="No notices published."
         actionButton={

@@ -27,6 +27,11 @@ import { Input, Select } from "@/components/ui/Input";
 import { Badge } from "@/components/ui/Badge";
 import { useToast } from "@/components/ui/ToastProvider";
 import { StudentItem, DepartmentItem, CourseItem } from "@/lib/types";
+import {
+  STUDENT_CATEGORIES,
+  getCategoryBadgeVariant,
+  normalizeStudentCategory,
+} from "@/lib/studentCategories";
 
 export default function AdminStudentsPage() {
   const toast = useToast();
@@ -55,6 +60,7 @@ export default function AdminStudentsPage() {
   const [selectedDept, setSelectedDept] = useState("");
   const [selectedCourse, setSelectedCourse] = useState("");
   const [selectedSem, setSelectedSem] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
 
   // Form state
   const [formData, setFormData] = useState({
@@ -67,6 +73,7 @@ export default function AdminStudentsPage() {
     semester: 1,
     year: 1,
     enrollmentNumber: "",
+    category: "General",
     address: "",
     password: "",
   });
@@ -110,6 +117,7 @@ export default function AdminStudentsPage() {
       semester: 1,
       year: 1,
       enrollmentNumber: `BVB2026${String(nextNum).padStart(4, "0")}`,
+      category: "General",
       address: "Bhavan's Enclave, Station Road, Dakor, Gujarat - 388225",
       password: "student123",
     });
@@ -117,7 +125,7 @@ export default function AdminStudentsPage() {
   };
   const handleDownloadTemplate = async () => {
     const sheetData = [
-      ["Name", "Email", "Phone", "Department", "Course", "Semester", "Year", "EnrollmentNumber", "Address"],
+      ["Name", "Email", "Phone", "Department", "Course", "Semester", "Year", "EnrollmentNumber", "Category", "Address"],
       [
         "Rahul Sharma",
         "rahul@example.com",
@@ -127,6 +135,7 @@ export default function AdminStudentsPage() {
         1,
         1,
         "BVB2026001",
+        "General",
         "Campus Hostel",
       ],
     ];
@@ -158,6 +167,8 @@ export default function AdminStudentsPage() {
           const dept = departments.find((item) => item.name.toLowerCase() === departmentName.toLowerCase());
           const course = courses.find((item) => item.courseName.toLowerCase() === courseName.toLowerCase());
 
+          const rawCategory = cellValue(row, "Category") || cellValue(row, "Caste");
+
           return {
             name: String(cellValue(row, "Name")).trim(),
             email: String(cellValue(row, "Email")).trim(),
@@ -167,6 +178,7 @@ export default function AdminStudentsPage() {
             semester: cellValue(row, "Semester") || 1,
             year: cellValue(row, "Year") || 1,
             enrollmentNumber: String(cellValue(row, "EnrollmentNumber")).trim(),
+            category: normalizeStudentCategory(String(rawCategory || "")),
             address: String(cellValue(row, "Address")).trim(),
           };
         });
@@ -215,6 +227,7 @@ export default function AdminStudentsPage() {
       semester: student.semester,
       year: student.year,
       enrollmentNumber: student.enrollmentNumber,
+      category: normalizeStudentCategory(student.category),
       address: student.address || "",
       password: "",
     });
@@ -382,6 +395,7 @@ export default function AdminStudentsPage() {
     if (selectedDept && s.departmentId !== selectedDept) return false;
     if (selectedCourse && s.courseId !== selectedCourse) return false;
     if (selectedSem && s.semester !== Number(selectedSem)) return false;
+    if (selectedCategory && normalizeStudentCategory(s.category) !== selectedCategory) return false;
     return true;
   });
 
@@ -423,6 +437,17 @@ export default function AdminStudentsPage() {
           </span>
         </div>
       ),
+    },
+    {
+      header: "Category",
+      cell: (s) => {
+        const cat = normalizeStudentCategory(s.category);
+        return (
+          <Badge variant={getCategoryBadgeVariant(cat)} size="sm">
+            {cat}
+          </Badge>
+        );
+      },
     },
     {
       header: "Contact",
@@ -545,7 +570,21 @@ export default function AdminStudentsPage() {
           </Select>
         </div>
 
-        {(selectedDept || selectedCourse || selectedSem) && (
+        <div className="w-40">
+          <Select
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+          >
+            <option value="">All Categories</option>
+            {STUDENT_CATEGORIES.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
+            ))}
+          </Select>
+        </div>
+
+        {(selectedDept || selectedCourse || selectedSem || selectedCategory) && (
           <Button
             variant="ghost"
             size="sm"
@@ -553,6 +592,7 @@ export default function AdminStudentsPage() {
               setSelectedDept("");
               setSelectedCourse("");
               setSelectedSem("");
+              setSelectedCategory("");
             }}
           >
             Reset Filters
@@ -564,8 +604,8 @@ export default function AdminStudentsPage() {
       <DataTable
         data={filteredStudents}
         columns={columns}
-        searchPlaceholder="Search by name, ID, email or enrollment number..."
-        searchKey={(s) => `${s.name} ${s.studentId} ${s.email} ${s.enrollmentNumber}`}
+        searchPlaceholder="Search by name, ID, email, category or enrollment number..."
+        searchKey={(s) => `${s.name} ${s.studentId} ${s.email} ${s.enrollmentNumber} ${normalizeStudentCategory(s.category)}`}
         isLoading={isLoading}
         emptyMessage="No students found matching your criteria."
         actionButton={
@@ -609,6 +649,7 @@ export default function AdminStudentsPage() {
               <li>Download the Excel template first.</li>
               <li>Fill in student details exactly matching the template headers.</li>
               <li>Ensure Department and Course names match exactly.</li>
+              <li>For Category, use General, SC, ST, OBC, SEBC, EWS, or Other (blank defaults to General).</li>
               <li>Upload the filled Excel file below.</li>
               <li>After processing, a file with generated IDs and passwords will be downloaded automatically.</li>
             </ul>
@@ -763,12 +804,25 @@ export default function AdminStudentsPage() {
             />
           </div>
 
-          <Input
-            label="Residential Address"
-            placeholder="Address in Dakor or nearby..."
-            value={formData.address}
-            onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Select
+              label="Category / Caste"
+              value={formData.category}
+              onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+            >
+              {STUDENT_CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </Select>
+            <Input
+              label="Residential Address"
+              placeholder="Address in Dakor or nearby..."
+              value={formData.address}
+              onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+            />
+          </div>
 
           <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3">
             <Button variant="secondary" onClick={() => setAddModalOpen(false)}>
@@ -860,11 +914,24 @@ export default function AdminStudentsPage() {
             </Select>
           </div>
 
-          <Input
-            label="Residential Address"
-            value={formData.address}
-            onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Select
+              label="Category / Caste"
+              value={formData.category}
+              onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+            >
+              {STUDENT_CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </Select>
+            <Input
+              label="Residential Address"
+              value={formData.address}
+              onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+            />
+          </div>
 
           <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3">
             <Button variant="secondary" onClick={() => setEditModalOpen(false)}>
@@ -923,6 +990,16 @@ export default function AdminStudentsPage() {
                 <p className="font-bold text-slate-800 dark:text-slate-200">
                   Semester {activeStudent.semester} (Year {activeStudent.year})
                 </p>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 space-y-1">
+                <span className="text-slate-400 uppercase font-semibold text-[10px]">
+                  Category / Caste
+                </span>
+                <div>
+                  <Badge variant={getCategoryBadgeVariant(activeStudent.category)} size="sm">
+                    {normalizeStudentCategory(activeStudent.category)}
+                  </Badge>
+                </div>
               </div>
               {isSuperAdmin && (
                 <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 space-y-1">
