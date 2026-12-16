@@ -105,7 +105,6 @@ export function LandingPageClient({ initialContent }: { initialContent: LandingP
     notices,
     events,
     contact,
-    reviewsSection,
     faqSection,
   } = content;
 
@@ -753,63 +752,6 @@ export function LandingPageClient({ initialContent }: { initialContent: LandingP
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 8.1 TESTIMONIALS / REVIEWS SECTION */}
-      <section
-        id="reviews"
-        className="py-20 lg:py-24 bg-slate-50 dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
-              {reviewsSection.badge}
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              {reviewsSection.heading}
-            </h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400">{reviewsSection.subheading}</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {reviewsSection.items.map((rev, idx) => (
-              <div
-                key={idx}
-                className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-amber-500 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1 rounded-full border border-amber-200/60 dark:border-amber-900">
-                      {rev.role}
-                    </span>
-                    <div className="flex items-center gap-1 text-amber-400">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-amber-400" />
-                      ))}
-                    </div>
-                  </div>
-                  <MessageSquareQuote className="w-8 h-8 text-slate-300 dark:text-slate-700" />
-                  <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 italic leading-relaxed">
-                    {rev.quote}
-                  </p>
-                </div>
-                <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-xs shrink-0">
-                    {rev.author.charAt(0)}
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-slate-900 dark:text-white">{rev.author}</p>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400">{rev.dept}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-8 text-center text-xs text-slate-400 italic">
-            Note: All institutional testimonials represent authentic feedback from students, alumni, and employers.
-          </p>
         </div>
       </section>
 
