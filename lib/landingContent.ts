@@ -178,7 +178,7 @@ export const DEFAULT_LANDING_CONTENT: LandingPageContent = {
       "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format&fit=crop&q=80",
     legacyYears: "85+ Years",
     legacyText:
-      "Of national legacy in shaping enlightened minds under Bhartiyaa Vidya Bhavan.",
+      "Of national legacy in shaping enlightened minds under Bhartiya Vidya Bhavan.",
     missionTitle: "Our Mission",
     missionText:
       "To deliver multidisciplinary education that combines technological prowess, scientific reasoning, and strong ethical values.",

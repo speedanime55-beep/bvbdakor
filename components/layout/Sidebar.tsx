@@ -128,8 +128,8 @@ export function Sidebar({ role, user }: SidebarProps) {
       {/* Mobile Drawer Trigger Bar */}
       <div className="lg:hidden fixed top-0 left-0 right-0 z-40 bg-slate-950 border-b border-slate-800 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-navy-900 text-amber-400 flex items-center justify-center font-bold">
-            <GraduationCap className="w-5 h-5" />
+          <div className="w-8 h-8 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
+            <img src="/bvb-logo.png" alt="Bhartiya Vidya Bhavan" className="w-full h-full object-contain" />
           </div>
           <div>
             <span className="font-extrabold text-xs text-white">BVB DAKOR</span>
@@ -163,8 +163,8 @@ export function Sidebar({ role, user }: SidebarProps) {
         {/* Sidebar Header */}
         <div className="h-16 px-4 flex items-center justify-between border-b border-slate-800 shrink-0">
           <Link href="/" className="flex items-center gap-3 overflow-hidden">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-700 to-indigo-600 flex items-center justify-center text-amber-400 shrink-0 shadow-md">
-              <GraduationCap className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0 shadow-md overflow-hidden">
+              <img src="/bvb-logo.png" alt="Bhartiya Vidya Bhavan" className="w-full h-full object-contain" />
             </div>
             {!collapsed && (
               <div className="truncate">

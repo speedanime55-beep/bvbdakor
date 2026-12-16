@@ -53,8 +53,8 @@ export function Footer({ contact, departmentNames }: FooterProps = {}) {
           {/* Col 1: Brand & Accreditation */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-indigo-600 flex items-center justify-center text-amber-400 shadow-md shrink-0">
-                <GraduationCap className="w-6 h-6" />
+              <div className="w-11 h-11 rounded-full bg-white p-0.5 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
+                <img src="/bvb-logo.png" alt="Bhartiya Vidya Bhavan" className="w-full h-full object-contain" />
               </div>
               <div>
                 <div className="font-extrabold text-sm text-white tracking-tight leading-tight uppercase">

@@ -130,12 +130,12 @@ export function FeeReceiptModal({
           {/* Institutional Header */}
           <div className="border-b-2 border-slate-900 pb-5 text-center relative">
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-blue-900 text-amber-400 flex items-center justify-center shadow-md shrink-0 print:border print:border-black">
-                <GraduationCap className="w-9 h-9" />
+              <div className="w-16 h-16 rounded-full bg-white p-1 flex items-center justify-center shadow-md shrink-0 border border-slate-300 print:border print:border-black overflow-hidden">
+                <img src="/bvb-logo.png" alt="Bhartiya Vidya Bhavan" className="w-full h-full object-contain" />
               </div>
               <div className="text-center sm:text-left">
                 <p className="text-[11px] font-bold tracking-widest text-amber-700 uppercase">
-                  Bhartiyaa Vidya Bhavan Trust
+                  Bhartiya Vidya Bhavan Trust
                 </p>
                 <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-950 uppercase leading-tight">
                   Bhartiya Vidya Bhavan Dakor

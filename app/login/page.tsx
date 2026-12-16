@@ -70,8 +70,8 @@ export default function RoleSelectionPage() {
           <span>Back to Home</span>
         </Link>
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-blue-600 text-amber-400 flex items-center justify-center font-bold">
-            <GraduationCap className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0 overflow-hidden shadow">
+            <img src="/bvb-logo.png" alt="Bhartiya Vidya Bhavan" className="w-full h-full object-contain" />
           </div>
           <span className="font-extrabold text-sm tracking-tight text-white">BVB DAKOR</span>
         </div>

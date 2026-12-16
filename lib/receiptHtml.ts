@@ -326,7 +326,7 @@ export function buildFeeReceiptHtml({ payment, student }: FeeReceiptHtmlInput): 
           </svg>
         </div>
         <div>
-          <p class="trust-name">Bhartiyaa Vidya Bhavan Trust</p>
+          <p class="trust-name">Bhartiya Vidya Bhavan Trust</p>
           <h1 class="college-name">Bhartiya Vidya Bhavan Dakor</h1>
           <p class="college-sub">NAAC 'A+' Accredited Institution • Affiliated to Gujarat Technological University (GTU)</p>
           <p class="college-sub">Bhavan's Campus, Station Road, Dakor – 388225, Gujarat | Phone: +91 2699 244455</p>

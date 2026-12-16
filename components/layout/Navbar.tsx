@@ -104,8 +104,8 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Brand Logo & Name */}
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-navy-950 via-navy-900 to-navy-800 dark:from-blue-600 dark:to-indigo-600 flex items-center justify-center text-amber-400 shadow-md group-hover:scale-105 transition-transform duration-200 shrink-0">
-            <GraduationCap className="w-6 h-6 sm:w-7 sm:h-7" />
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white p-0.5 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-200 shrink-0 overflow-hidden ring-1 ring-slate-200/80">
+            <img src="/bvb-logo.png" alt="Bhartiya Vidya Bhavan" className="w-full h-full object-contain" />
           </div>
           <div>
             <div className={`font-extrabold text-sm sm:text-base tracking-tight leading-tight ${isScrolled ? "text-slate-900 dark:text-white" : "text-white"}`}>

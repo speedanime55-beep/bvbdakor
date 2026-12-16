@@ -90,7 +90,7 @@ export default function StudentLoginPage() {
           <span>Select Another Role</span>
         </Link>
         <Link href="/" className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
-          <GraduationCap className="w-4 h-4 text-amber-400" />
+          <img src="/bvb-logo.png" alt="BVB Dakor" className="w-6 h-6 rounded-full bg-white p-0.5 object-contain" />
           <span>BVB Dakor</span>
         </Link>
       </div>

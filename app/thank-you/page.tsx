@@ -12,8 +12,8 @@ export default function ThankYouPage() {
     <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-navy-950 via-slate-900 to-slate-950 text-white px-4">
       {/* Logo */}
       <div className="mb-8 flex flex-col items-center gap-3">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-700 to-indigo-600 flex items-center justify-center text-amber-400 shadow-xl">
-          <GraduationCap className="w-9 h-9" />
+        <div className="w-16 h-16 rounded-full bg-white p-1 flex items-center justify-center shadow-xl overflow-hidden">
+          <img src="/bvb-logo.png" alt="Bhartiya Vidya Bhavan" className="w-full h-full object-contain" />
         </div>
         <div className="text-center">
           <div className="font-extrabold text-sm text-white">BHARTIYA VIDYA BHAVAN</div>
