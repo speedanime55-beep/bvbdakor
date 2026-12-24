@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { ensureRuntimeSchema } from "@/lib/ensureSchema";
 
 export function normalizeRfidUid(raw?: string | null): string {
   if (!raw) return "";
@@ -23,52 +24,7 @@ export function getRfidScannerSecret(): string {
 }
 
 export async function ensureRfidTables(): Promise<void> {
-  try {
-    await prisma.$executeRawUnsafe(`ALTER TABLE "Student" ADD COLUMN IF NOT EXISTS "rfidUid" TEXT`);
-    await prisma.$executeRawUnsafe(
-      `CREATE UNIQUE INDEX IF NOT EXISTS "Student_rfidUid_key" ON "Student"("rfidUid")`
-    );
-    await prisma.$executeRawUnsafe(`
-      CREATE TABLE IF NOT EXISTS "RFIDSession" (
-        "id" TEXT PRIMARY KEY,
-        "teacherId" TEXT NOT NULL,
-        "courseId" TEXT NOT NULL,
-        "subjectId" TEXT,
-        "semester" INTEGER NOT NULL DEFAULT 1,
-        "lectureTitle" TEXT NOT NULL,
-        "isActive" BOOLEAN NOT NULL DEFAULT TRUE,
-        "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        "endedAt" TIMESTAMP
-      )
-    `);
-    await prisma.$executeRawUnsafe(`
-      CREATE TABLE IF NOT EXISTS "RFIDAttendance" (
-        "id" TEXT PRIMARY KEY,
-        "studentId" TEXT NOT NULL,
-        "sessionId" TEXT,
-        "cardUid" TEXT NOT NULL,
-        "dateKey" TEXT NOT NULL,
-        "lectureKey" TEXT NOT NULL DEFAULT 'DAILY',
-        "subjectName" TEXT,
-        "deviceName" TEXT NOT NULL DEFAULT 'NodeMCU-RC522',
-        "status" TEXT NOT NULL DEFAULT 'PRESENT',
-        "markedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-      )
-    `);
-    await prisma.$executeRawUnsafe(
-      `CREATE UNIQUE INDEX IF NOT EXISTS "RFIDAttendance_studentId_dateKey_lectureKey_key" ON "RFIDAttendance"("studentId", "dateKey", "lectureKey")`
-    );
-    await prisma.$executeRawUnsafe(`
-      CREATE TABLE IF NOT EXISTS "RFIDUnknownScan" (
-        "id" TEXT PRIMARY KEY,
-        "cardUid" TEXT NOT NULL,
-        "deviceName" TEXT NOT NULL DEFAULT 'NodeMCU-RC522',
-        "scannedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-      )
-    `);
-  } catch {
-    // SQLite already synced via prisma db push
-  }
+  await ensureRuntimeSchema();
 }
 
 export interface RfidScanOutcome {

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireStudent } from "@/lib/session";
 import { prisma } from "@/lib/db";
 import { listNoticesForStudent } from "@/lib/noticeHelpers";
+import { ensureRuntimeSchema } from "@/lib/ensureSchema";
 
 export async function GET(req: NextRequest) {
   try {
@@ -9,6 +10,7 @@ export async function GET(req: NextRequest) {
     if (error) return error;
 
     const studentId = session.profileId;
+    await ensureRuntimeSchema();
 
     const student = await prisma.student.findUnique({
       where: { id: studentId },

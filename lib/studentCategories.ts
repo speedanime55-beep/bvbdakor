@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/db";
+import { ensureRuntimeSchema } from "@/lib/ensureSchema";
 
 export const STUDENT_CATEGORIES = [
   "General",
@@ -71,21 +71,9 @@ export function getCategoryBadgeVariant(
   }
 }
 
-let columnEnsured = false;
-
 /**
- * Safely ensures the "category" column exists in PostgreSQL databases
- * without interrupting local SQLite instances synced via Prisma push.
+ * Safely ensures the "category" and sibling runtime columns exist in PostgreSQL.
  */
 export async function ensureStudentCategoryColumn(): Promise<void> {
-  if (columnEnsured) return;
-  try {
-    await prisma.$executeRawUnsafe(
-      `ALTER TABLE "Student" ADD COLUMN IF NOT EXISTS "category" TEXT NOT NULL DEFAULT 'General'`
-    );
-  } catch {
-    // SQLite is synced via prisma db push and throws syntax error on ADD COLUMN IF NOT EXISTS
-  } finally {
-    columnEnsured = true;
-  }
+  await ensureRuntimeSchema();
 }

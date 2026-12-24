@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
 import { listNoticesWithDepartment } from "@/lib/noticeHelpers";
+import { ensureRuntimeSchema } from "@/lib/ensureSchema";
 
 export async function GET(req: NextRequest) {
   const { session, error } = await requireAdmin();
@@ -10,6 +11,7 @@ export async function GET(req: NextRequest) {
   const isSuperAdmin = session.role === "SUPER_ADMIN";
 
   try {
+    await ensureRuntimeSchema();
     const [
       totalStudents,
       totalTeachers,

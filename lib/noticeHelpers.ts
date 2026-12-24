@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { ensureRuntimeSchema } from "@/lib/ensureSchema";
 
 export function normalizeDepartmentTarget(value?: string | null): string | null {
   if (!value) return null;
@@ -20,19 +21,7 @@ const noticeInclude = {
 } as const;
 
 export async function ensureNoticeColumns() {
-  const statements = [
-    `ALTER TABLE "Notice" ADD COLUMN IF NOT EXISTS "departmentId" TEXT`,
-    `ALTER TABLE "Notice" ADD COLUMN IF NOT EXISTS "courseId" TEXT`,
-    `ALTER TABLE "Notice" ADD COLUMN IF NOT EXISTS "semester" INTEGER`,
-    `ALTER TABLE "Notice" ADD COLUMN IF NOT EXISTS "teacherId" TEXT`,
-  ];
-  for (const sql of statements) {
-    try {
-      await prisma.$executeRawUnsafe(sql);
-    } catch {
-      // SQLite doesn't support IF NOT EXISTS on ALTER TABLE, and schema.prisma already has these columns locally
-    }
-  }
+  await ensureRuntimeSchema();
 }
 
 export async function runWithNoticeColumns<T>(fn: () => Promise<T>): Promise<T> {

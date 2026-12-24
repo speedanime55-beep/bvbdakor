@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSession, hashPassword, verifyPassword } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { changePasswordSchema } from "@/lib/validations";
-import { ensureStudentCategoryColumn } from "@/lib/studentCategories";
+import { ensureRuntimeSchema } from "@/lib/ensureSchema";
 
 export async function GET(req: NextRequest) {
   const session = await getSession();
@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  await ensureStudentCategoryColumn();
+  await ensureRuntimeSchema();
   const user = await prisma.user.findUnique({
     where: { id: session.userId },
     select: {
