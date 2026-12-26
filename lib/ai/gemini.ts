@@ -17,6 +17,13 @@ function parseJsonResponse(outputText: string): any {
     return JSON.parse(cleaned);
   } catch {
     const firstBrace = cleaned.indexOf("{");
+    const firstBracket = cleaned.indexOf("[");
+    if (firstBracket !== -1 && (firstBrace === -1 || firstBracket < firstBrace)) {
+      const lastBracket = cleaned.lastIndexOf("]");
+      if (lastBracket > firstBracket) {
+        return JSON.parse(cleaned.slice(firstBracket, lastBracket + 1));
+      }
+    }
     const lastBrace = cleaned.lastIndexOf("}");
     if (firstBrace !== -1 && lastBrace > firstBrace) {
       return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));

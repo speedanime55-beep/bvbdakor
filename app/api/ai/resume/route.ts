@@ -42,7 +42,17 @@ Return ONLY a JSON object with this exact structure:
   ]
 }`;
 
-    const resumeData = await generateStructured(prompt, null, session.userId, "resume_builder");
+    const rawResumeData = await generateStructured(prompt, null, session.userId, "resume_builder");
+    const resumeObj =
+      rawResumeData && typeof rawResumeData === "object" && !Array.isArray(rawResumeData)
+        ? rawResumeData
+        : {};
+    const resumeData = {
+      summary: String(resumeObj.summary ?? "").trim(),
+      experience: Array.isArray(resumeObj.experience) ? resumeObj.experience : [],
+      skills: Array.isArray(resumeObj.skills) ? resumeObj.skills.map((s: any) => String(s)).filter(Boolean) : [],
+      education: Array.isArray(resumeObj.education) ? resumeObj.education : [],
+    };
 
     // Save it to database
     const resume = await prisma.resume.create({
