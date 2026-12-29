@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
 import { eventSchema } from "@/lib/validations";
+import { sendPushToTarget } from "@/lib/fcm";
 
 export async function GET(req: NextRequest) {
   try {
@@ -37,6 +38,14 @@ export async function POST(req: NextRequest) {
           data.image ||
           "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&auto=format&fit=crop&q=80",
       },
+    });
+
+    await sendPushToTarget({
+      title: `New Event: ${event.title}`,
+      body: `${event.location} • ${event.description}`,
+      type: "event",
+    }).catch((pushErr) => {
+      console.warn("Event push failed (non-fatal):", pushErr);
     });
 
     return NextResponse.json({ success: true, event }, { status: 201 });

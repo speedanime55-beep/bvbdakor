@@ -7,6 +7,7 @@ import {
   listNoticesForTeacher,
   runWithNoticeColumns,
 } from "@/lib/noticeHelpers";
+import { sendPushToTarget } from "@/lib/fcm";
 
 export async function GET() {
   const { session, error } = await requireTeacher();
@@ -110,6 +111,17 @@ export async function POST(req: NextRequest) {
         },
       })
     );
+
+    await sendPushToTarget({
+      title: `Class Notice: ${notice.title}`,
+      body: notice.description,
+      type: "notice",
+      courseId,
+      semester,
+      targetRoles: ["STUDENT"],
+    }).catch((pushErr) => {
+      console.warn("Teacher notice push failed (non-fatal):", pushErr);
+    });
 
     return NextResponse.json({ success: true, notice }, { status: 201 });
   } catch (err) {

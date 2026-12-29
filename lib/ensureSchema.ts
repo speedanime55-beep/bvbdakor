@@ -67,6 +67,21 @@ export async function ensureRuntimeSchema(): Promise<void> {
             "updatedBy" TEXT,
             "updatedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
           );
+
+          CREATE TABLE IF NOT EXISTS "DeviceToken" (
+            "id" TEXT PRIMARY KEY,
+            "token" TEXT NOT NULL,
+            "userId" TEXT NOT NULL,
+            "role" TEXT NOT NULL,
+            "departmentId" TEXT,
+            "courseId" TEXT,
+            "semester" INTEGER,
+            "platform" TEXT NOT NULL DEFAULT 'android',
+            "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            "updatedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+          );
+          CREATE UNIQUE INDEX IF NOT EXISTS "DeviceToken_token_key" ON "DeviceToken"("token");
+          CREATE INDEX IF NOT EXISTS "DeviceToken_userId_idx" ON "DeviceToken"("userId");
         END
         $$;
       `);

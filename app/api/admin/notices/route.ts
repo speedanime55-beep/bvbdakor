@@ -7,6 +7,7 @@ import {
   listNoticesWithDepartment,
   normalizeDepartmentTarget,
 } from "@/lib/noticeHelpers";
+import { sendPushToTarget } from "@/lib/fcm";
 
 export async function GET() {
   try {
@@ -70,6 +71,15 @@ export async function POST(req: NextRequest) {
         throw innerErr;
       }
     }
+
+    await sendPushToTarget({
+      title: `New Notice: ${notice.title}`,
+      body: notice.description,
+      type: "notice",
+      departmentId,
+    }).catch((pushErr) => {
+      console.warn("Admin notice push failed (non-fatal):", pushErr);
+    });
 
     return NextResponse.json({ success: true, notice }, { status: 201 });
   } catch (err: any) {

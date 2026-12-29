@@ -76,3 +76,7 @@ node_modules/
 
 # dataconnect generated files
 .dataconnect
+
+# Firebase admin / client credentials
+*firebase-adminsdk*.json
+google-services.json

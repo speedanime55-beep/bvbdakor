@@ -794,3 +794,18 @@ model SiteContent {
   updatedBy String?
   updatedAt DateTime @updatedAt
 }
+
+model DeviceToken {
+  id           String   @id @default(cuid())
+  token        String   @unique
+  userId       String
+  role         String
+  departmentId String?
+  courseId     String?
+  semester     Int?
+  platform     String   @default("android")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId])
+}
